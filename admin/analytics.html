@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>إحصاءات استخدام مجهولة</title>
+    <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+    <main>
+        <a href="index.html">← لوحة المتابعة</a>
+        <header>
+            <p>المساعد الصحي الذكي</p>
+            <h1>إحصاءات استخدام مجهولة</h1>
+            <span>أعداد مجمّعة فقط: لا أسماء، لا أرقام، لا كلمات بحث، ولا سجل لكل زائر.</span>
+        </header>
+        <section class="access-card" aria-label="دخول لوحة الإحصاءات">
+            <label for="adminToken">رمز دخول لوحة الإحصاءات</label>
+            <div class="access-row">
+                <input id="adminToken" type="password" autocomplete="current-password" placeholder="أدخل الرمز الذي أعددته على الخادم">
+                <select id="rangeDays" aria-label="الفترة الزمنية">
+                    <option value="7">آخر ٧ أيام</option>
+                    <option value="30" selected>آخر ٣٠ يومًا</option>
+                    <option value="90">آخر ٩٠ يومًا</option>
+                    <option value="365">آخر سنة</option>
+                </select>
+                <button id="loadAnalytics" type="button">عرض الإحصاءات</button>
+            </div>
+            <p id="analyticsStatus" role="status">الإحصاءات لا تُحمّل إلا بعد إدخال رمز الدخول.</p>
+        </section>
+        <section id="analyticsDashboard" class="hidden" aria-live="polite">
+            <div class="metrics">
+                <article><small>الزيارات</small><strong id="visitsTotal">٠</strong></article>
+                <article><small>متوسط مدة الاستخدام النشط</small><strong id="averageDuration">٠</strong></article>
+                <article><small>جلسات أُرسلت مدتها</small><strong id="durationSamples">٠</strong></article>
+            </div>
+            <div class="columns">
+                <section class="card"><p>الخدمات</p><h2>الأكثر استخدامًا</h2><div id="servicesList"></div></section>
+                <section class="card"><p>أوقات الدخول</p><h2>توزيع الزيارات حسب الساعة</h2><div id="hourChart" class="hour-chart"></div></section>
+            </div>
+            <section class="card"><p>ملخص يومي</p><h2>الزيارات ومتوسط وقت الاستخدام</h2><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الزيارات</th><th>متوسط المدة</th></tr></thead><tbody id="dailyRows"></tbody></table></div></section>
+            <p class="privacy-reminder">المدة تقريبية وقد لا تُسجّل إذا أُغلق المتصفح فجأة. التطبيق لا يخزّن عنوان IP أو معرّف زائر أو محتوى البحث؛ وقد تحتفظ منصة الاستضافة بسجلات تقنية وفق إعداداتها.</p>
+        </section>
+    </main>
+    <script src="../data/analytics-config.js?v=20261218-1"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>

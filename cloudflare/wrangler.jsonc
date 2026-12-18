@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler.json",
+  "name": "smart-assistant-analytics",
+  "main": "analytics-worker.mjs",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGIN": "https://dokyy2.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "ANALYTICS_DB",
+      "database_name": "smart-assistant-analytics",
+      "database_id": "3bbb816c-fd38-4795-a32e-2aa066f4c001"
+    }
+  ]
+}

@@ -1,11 +1,12 @@
-const CACHE_NAME = "health-assistant-20261012-21";
+const CACHE_NAME = "health-assistant-20261218-1";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles/main.css?v=20261012-10",
-  "./styles/visual-overrides.css?v=20261012-9",
-  "./scripts/app.js?v=20261012-18",
+  "./styles/visual-overrides.css?v=20261218-1",
+  "./scripts/app.js?v=20261218-1",
+  "./data/analytics-config.js?v=20261218-1",
   "./scripts/ai-api.js?v=20260731-1",
   "./data/ai-config.js?v=20260731-1",
   "./data/cairo-health-offices.js?v=20260925-1",
@@ -16,6 +17,9 @@ const CORE_ASSETS = [
   "./data/gallery.js?v=20260625-1",
   "./data/gallery.js",
   "./assets/images/assistant-logo.png",
+  "./admin/analytics.html",
+  "./admin/analytics.css",
+  "./admin/analytics.js",
   "./assets/images/01.png",
   "./assets/images/02.png",
   "./assets/images/03.png",

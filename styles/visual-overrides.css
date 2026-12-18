@@ -529,6 +529,14 @@ body.page-footer-visible .intro-audio-fab {
     transform: translateY(14px);
 }
 
+.analytics-privacy-note {
+    max-width: min(90vw, 650px);
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
 .install-card.is-installed {
     position: relative;
     overflow: hidden;

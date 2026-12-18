@@ -78,6 +78,8 @@ const assistantToolModal = document.getElementById("assistantToolModal");
 const assistantToolContent = document.getElementById("assistantToolContent");
 const personalAssistantStatus = document.getElementById("personalAssistantStatus");
 const voiceInputButtons = [...document.querySelectorAll("[data-voice-input]")];
+const anonymousAnalyticsConfig = window.healthAssistantAnalyticsConfig || {};
+const anonymousAnalyticsUrl = anonymousAnalyticsConfig.baseUrl ? new URL("/api/analytics/event", anonymousAnalyticsConfig.baseUrl).href : "";
 
 let imageScale = 1;
 let imageRotation = 0;
@@ -92,6 +94,9 @@ let galleryAutoFrame = null;
 let galleryPausedUntil = 0;
 let tickerAutoFrame = null;
 let deferredInstallPrompt = null;
+let analyticsActiveMs = 0;
+let analyticsActiveStartedAt = document.visibilityState === "visible" ? performance.now() : 0;
+let analyticsDurationSent = false;
 let currentAudio = null;
 let currentAudioTarget = null;
 let currentSpeechTarget = null;
@@ -126,6 +131,49 @@ const documentChecklists = {
     "التطعيمات": ["شهادة التطعيم أو شهادة الميلاد إن وُجدت", "معرفة عمر الطفل أو تاريخ ميلاده", "إحضار أي تقارير طبية مهمة عند الحاجة"],
     "تنمية الأسرة": ["بطاقة الرقم القومي", "استشارة الطبيبة لاختيار الوسيلة المناسبة", "أي تقارير أو وصفات طبية مرتبطة بالحالة إن وُجدت"]
 };
+
+function sendAnonymousAnalyticsEvent(event) {
+    if (!anonymousAnalyticsConfig.enabled || !anonymousAnalyticsUrl) return;
+    fetch(anonymousAnalyticsUrl, {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(event),
+        keepalive: true
+    }).catch(() => {});
+}
+
+function trackServiceUse(serviceName) {
+    if (serviceName === "المساعد الذكي" || serviceByName.has(serviceName)) {
+        sendAnonymousAnalyticsEvent({ type: "service", service: serviceName });
+    }
+}
+
+function initAnonymousAnalytics() {
+    if (!anonymousAnalyticsConfig.enabled || !anonymousAnalyticsUrl) return;
+    sendAnonymousAnalyticsEvent({ type: "visit" });
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden" && analyticsActiveStartedAt) {
+            analyticsActiveMs += performance.now() - analyticsActiveStartedAt;
+            analyticsActiveStartedAt = 0;
+        } else if (document.visibilityState === "visible" && !analyticsActiveStartedAt) {
+            analyticsActiveStartedAt = performance.now();
+        }
+    });
+    window.addEventListener("pagehide", () => {
+        if (analyticsDurationSent) return;
+        if (analyticsActiveStartedAt) analyticsActiveMs += performance.now() - analyticsActiveStartedAt;
+        analyticsDurationSent = true;
+        const seconds = Math.min(43200, Math.floor(analyticsActiveMs / 1000));
+        if (seconds < 10) return;
+        const payload = JSON.stringify({ type: "duration", seconds });
+        const beacon = new Blob([payload], { type: "text/plain" });
+        if (navigator.sendBeacon) navigator.sendBeacon(anonymousAnalyticsUrl, beacon);
+        else sendAnonymousAnalyticsEvent({ type: "duration", seconds });
+    }, { once: true });
+}
 
 function renderMainMenu() {
     servicesGrid.innerHTML = "";
@@ -923,6 +971,7 @@ function navigateHome() {
 function selectService(serviceName, originalText = "", addUserChoice = true, resetChat = true) {
     const service = serviceByName.get(serviceName);
     if (!service) return;
+    trackServiceUse(service.name);
 
     enterAssistantMode();
     if (resetChat) {
@@ -1370,6 +1419,7 @@ function hideInstallPrompt() {
 let aiConversation = [];
 
 function startTextAssistant() {
+    trackServiceUse("المساعد الذكي");
     enterAssistantMode();
     chatArea.innerHTML = "";
     aiConversation = [];
@@ -2046,5 +2096,6 @@ window.addEventListener("load", () => {
     setTimeout(showNextSpotlight, 9500);
     if (!history.state?.healthAssistantBase) history.pushState({ healthAssistantBase: true }, "", location.href);
     registerServiceWorker();
+    initAnonymousAnalytics();
     setTimeout(finishSplash, 4800);
 });
