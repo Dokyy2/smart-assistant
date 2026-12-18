@@ -1,6 +1,6 @@
 # Anonymous analytics deployment
 
-The public site remains on GitHub Pages. A separate Cloudflare Worker receives anonymous aggregate events and stores them in D1. No visitor names, account IDs, search text, cookies, or session identifiers are collected. The Worker does not save IP addresses.
+The public site remains on GitHub Pages. A separate Cloudflare Worker receives anonymous aggregate events and stores them in D1. No visitor names, account IDs, search text, or comments are collected. The Worker does not save IP addresses. A random tab token is used only for the live counter and expires from D1 after two minutes without activity.
 
 ## 1. Create the D1 database
 
@@ -18,7 +18,7 @@ To connect ongoing deployments to GitHub, open **Workers & Pages → smart-assis
 
 The site config is set to `enabled: true` and the Worker's HTTPS address. The home page also loads Cloudflare Web Analytics for the `dokyy2.github.io` hostname; this snippet is placed only in this project. Use the `/smart-assistant/` path filter in the Cloudflare Web Analytics dashboard if you need to narrow its view.
 
-The homepage counters show active tabs seen within the last two minutes, today's page loads, and lifetime page loads since collection began. The active counter uses a short-lived random tab token stored in `sessionStorage`; it is not a device or person identifier. Then open `admin/analytics.html` and enter the admin token to see detailed aggregates.
+The homepage counters show active tabs seen within the last two minutes, today's page loads, and lifetime page loads since collection began. The active counter uses a short-lived random tab token stored in `sessionStorage`; it is not a device or person identifier. The details modal also accepts one anonymous helpful / needs-review vote per opening. Only daily totals by directory type and answer are stored. Open `admin/analytics.html` and enter the admin token to see detailed aggregates.
 
-Do not enable collection until the Worker is deployed and its D1 tables are initialized. The database stores daily and hourly totals and fixed-catalog service counts for up to 365 days.
+Do not enable collection until the Worker is deployed and its D1 tables are initialized. The database stores daily and hourly totals, fixed-catalog service counts, and directory-feedback totals for up to 365 days. It does not store feedback text.
 

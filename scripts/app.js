@@ -136,8 +136,8 @@ const documentChecklists = {
 };
 
 function sendAnonymousAnalyticsEvent(event) {
-    if (!anonymousAnalyticsConfig.enabled || !anonymousAnalyticsUrl) return;
-    fetch(anonymousAnalyticsUrl, {
+    if (!anonymousAnalyticsConfig.enabled || !anonymousAnalyticsUrl) return Promise.resolve(false);
+    return fetch(anonymousAnalyticsUrl, {
         method: "POST",
         mode: "cors",
         credentials: "omit",
@@ -145,7 +145,7 @@ function sendAnonymousAnalyticsEvent(event) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(event),
         keepalive: true
-    }).catch(() => {});
+    }).then(response => response.ok).catch(() => false);
 }
 
 function getAnalyticsSessionId() {
@@ -519,6 +519,15 @@ function openOfficeModal(office) {
     officeModalMap.href = getOfficeMapUrl(office);
     officeFavoriteBtn.classList.toggle("hidden", isHospital);
     officeModalNote.textContent = isHospital ? "بيانات مرجعية من دليل وزارة الصحة؛ يُرجى التأكد من الجهة قبل التوجه." : "يُفضّل التأكد من المكتب قبل التوجه إليه.";
+    const officeSource = document.getElementById("officeModalSource");
+    officeSource.textContent = isHospital
+        ? `مصدر القائمة: ${office.source || "دليل الجهات العلاجية"} · آخر تحديث لملف القائمة بالموقع: ١٢ أكتوبر ٢٠٢٦.`
+        : "مصدر القائمة: صفحة الفروع المرسلة للمشروع · آخر تحديث لملف القائمة بالموقع: ٢٥ سبتمبر ٢٠٢٦.";
+    document.getElementById("officeVisitPrepContact").textContent = isHospital && office.phone
+        ? "اتصل بالرقم الظاهر للتأكد من الخدمة قبل التحرك؛ لا توجد مواعيد عمل منشورة في القائمة."
+        : "لا يظهر رقم تواصل في القائمة؛ يُرجى التأكد من الجهة عبر مصدر رسمي قبل التحرك.";
+    document.getElementById("officeFeedbackStatus").textContent = "تقييم مجهول لتحسين الدليل، بدون اسم أو تعليق.";
+    officeModal.querySelectorAll("[data-content-feedback]").forEach(button => { button.disabled = false; });
     if (!isHospital) updateOfficeFavoriteButton();
     if (officeModal.classList.contains("hidden")) history.pushState({ appModal: "office" }, "", location.href);
     officeModal.classList.remove("hidden");
@@ -1959,6 +1968,20 @@ imageStage.addEventListener("pointerdown", event => {
 
 officeModal?.addEventListener("click", event => {
     if (event.target === officeModal) closeOfficeModal();
+    const feedbackButton = event.target.closest("[data-content-feedback]");
+    if (!feedbackButton || !officeModal.contains(feedbackButton)) return;
+    const isHospital = officeModalHeading.textContent === "دليل الجهات العلاجية";
+    officeModal.querySelectorAll("[data-content-feedback]").forEach(button => { button.disabled = true; });
+    const status = document.getElementById("officeFeedbackStatus");
+    status.textContent = "جارٍ إرسال التقييم المجهول...";
+    sendAnonymousAnalyticsEvent({
+        type: "content-feedback",
+        target: isHospital ? "hospital" : "office",
+        answer: feedbackButton.dataset.contentFeedback
+    }).then(sent => {
+        status.textContent = sent ? "شكرًا، وصل تقييمك المجهول." : "تعذر إرسال التقييم الآن؛ حاول مرة أخرى لاحقًا.";
+        if (!sent) officeModal.querySelectorAll("[data-content-feedback]").forEach(button => { button.disabled = false; });
+    });
 });
 
 assistantToolModal?.addEventListener("click", event => {

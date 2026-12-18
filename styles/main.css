@@ -2466,6 +2466,27 @@ body.assistant-open .assistant-fab,
     font-size: 0.86rem;
 }
 
+.office-visit-prep,
+.office-content-feedback {
+    margin-top: 16px;
+    padding: 17px;
+    border: 1px solid rgba(74, 151, 196, 0.32);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(220, 241, 250, 0.88), rgba(235, 246, 250, 0.7));
+    text-align: right;
+}
+
+.office-visit-prep h3,
+.office-content-feedback h3 { margin: 0 0 9px; color: #174d72; font-size: 1rem; }
+.office-visit-prep ul { display: grid; gap: 7px; margin: 0; padding-inline-start: 20px; color: #31536d; line-height: 1.75; }
+.office-source-meta,
+.office-hours-note,
+.office-content-feedback p { margin: 11px 0 0; color: #617a90; font-size: .8rem; line-height: 1.65; }
+.office-feedback-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.office-feedback-actions button { flex: 1 1 145px; min-height: 44px; border: 1px solid #b6d7e7; border-radius: 13px; background: #fff; color: #17517a; font: inherit; font-weight: 800; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+.office-feedback-actions button:hover:not(:disabled) { background: #d8f2f2; transform: translateY(-1px); }
+.office-feedback-actions button:disabled { cursor: default; opacity: .65; }
+
 body.office-modal-open {
     overflow: hidden;
 }
@@ -2525,6 +2546,17 @@ body.office-modal-open {
 :root[data-theme="dark"] .office-modal-content h2 {
     color: #f0f7ff;
 }
+
+:root[data-theme="dark"] .office-visit-prep,
+:root[data-theme="dark"] .office-content-feedback { border-color: #315777; background: linear-gradient(145deg, #132e49, #10263d); }
+:root[data-theme="dark"] .office-visit-prep h3,
+:root[data-theme="dark"] .office-content-feedback h3,
+:root[data-theme="dark"] .office-visit-prep ul,
+:root[data-theme="dark"] .office-source-meta,
+:root[data-theme="dark"] .office-hours-note,
+:root[data-theme="dark"] .office-content-feedback p { color: #c5d9ec; }
+:root[data-theme="dark"] .office-feedback-actions button { border-color: #365b7a; background: #183550; color: #e0efff; }
+:root[data-theme="dark"] .office-feedback-actions button:hover:not(:disabled) { background: #20516b; }
 
 @media (min-width: 720px) {
     .office-directory {

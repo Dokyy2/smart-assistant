@@ -32,6 +32,19 @@ function renderSummary(summary) {
         }
     } else appendText(servicesList, "p", "empty", "لا توجد استخدامات مسجلة في الفترة المختارة.");
 
+    const feedbackList = document.getElementById("contentFeedbackList");
+    feedbackList.replaceChildren();
+    const feedbackRows = summary.contentFeedback || [];
+    for (const item of feedbackRows) {
+        const row = document.createElement("div");
+        row.className = "service-row feedback-row";
+        const name = item.target === "hospital" ? "المستشفيات" : "مكاتب الصحة";
+        appendText(row, "span", "", name);
+        appendText(row, "strong", "", `👍 ${number(item.helpful)}  ·  مراجعة ${number(item.needsUpdate)}`);
+        feedbackList.append(row);
+    }
+    if (!feedbackRows.length) appendText(feedbackList, "p", "empty", "لا توجد تقييمات في الفترة المختارة.");
+
     const hourChart = document.getElementById("hourChart");
     hourChart.replaceChildren();
     const maximumVisits = Math.max(1, ...summary.hours.map(hour => hour.visits));
@@ -87,3 +100,4 @@ document.getElementById("loadAnalytics").addEventListener("click", async () => {
         status.textContent = error.message || "تعذر الاتصال بالخادم.";
     }
 });
+

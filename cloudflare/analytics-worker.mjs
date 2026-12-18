@@ -82,6 +82,7 @@ async function recordEvent(request, env, origin) {
             database.prepare("INSERT INTO hourly_stats (day, hour, visits) VALUES (?, ?, 1) ON CONFLICT(day, hour) DO UPDATE SET visits = visits + 1").bind(day, hour),
             database.prepare("UPDATE lifetime_stats SET visits = visits + 1 WHERE id = 1"),
             database.prepare("DELETE FROM service_stats WHERE day < ?").bind(retentionStart),
+            database.prepare("DELETE FROM content_feedback WHERE day < ?").bind(retentionStart),
             database.prepare("DELETE FROM hourly_stats WHERE day < ?").bind(retentionStart),
             database.prepare("DELETE FROM daily_stats WHERE day < ?").bind(retentionStart)
         ]);
@@ -115,6 +116,11 @@ async function recordEvent(request, env, origin) {
         return jsonResponse({ accepted: true }, 202, origin, env);
     }
 
+    if (event.type === "content-feedback" && ["office", "hospital"].includes(event.target) && ["helpful", "needs_update"].includes(event.answer)) {
+        await database.prepare("INSERT INTO content_feedback (day, target, answer, count) VALUES (?, ?, ?, 1) ON CONFLICT(day, target, answer) DO UPDATE SET count = count + 1").bind(day, event.target, event.answer).run();
+        return jsonResponse({ accepted: true }, 202, origin, env);
+    }
+
     return jsonResponse({ error: "Invalid analytics event." }, 400, origin, env);
 }
 
@@ -128,14 +134,16 @@ async function getSummary(request, env, origin) {
     const { day: today } = getCairoDateParts();
     const fromDay = getRetentionStartForRange(today, days);
     const database = env.ANALYTICS_DB;
-    const [dailyResult, serviceResult, hourResult] = await Promise.all([
+    const [dailyResult, serviceResult, hourResult, feedbackResult] = await Promise.all([
         database.prepare("SELECT day, visits, duration_seconds AS durationSeconds, duration_sessions AS durationSessions FROM daily_stats WHERE day BETWEEN ? AND ? ORDER BY day").bind(fromDay, today).all(),
         database.prepare("SELECT service_name AS name, SUM(count) AS count FROM service_stats WHERE day BETWEEN ? AND ? GROUP BY service_name ORDER BY count DESC").bind(fromDay, today).all(),
-        database.prepare("SELECT hour, SUM(visits) AS visits FROM hourly_stats WHERE day BETWEEN ? AND ? GROUP BY hour ORDER BY hour").bind(fromDay, today).all()
+        database.prepare("SELECT hour, SUM(visits) AS visits FROM hourly_stats WHERE day BETWEEN ? AND ? GROUP BY hour ORDER BY hour").bind(fromDay, today).all(),
+        database.prepare("SELECT target, answer, SUM(count) AS count FROM content_feedback WHERE day BETWEEN ? AND ? GROUP BY target, answer").bind(fromDay, today).all()
     ]);
 
     const daily = dailyResult.results || [];
     const topServices = serviceResult.results || [];
+    const feedbackCounts = new Map((feedbackResult.results || []).map(item => [`${item.target}:${item.answer}`, Number(item.count)]));
     const hourCounts = new Map((hourResult.results || []).map(item => [Number(item.hour), Number(item.visits)]));
     const summary = {
         days,
@@ -144,6 +152,11 @@ async function getSummary(request, env, origin) {
         durationSessions: daily.reduce((sum, item) => sum + Number(item.durationSessions || 0), 0),
         services: Object.fromEntries(topServices.map(item => [item.name, Number(item.count)])),
         topServices: topServices.map(item => ({ name: item.name, count: Number(item.count) })),
+        contentFeedback: ["office", "hospital"].map(target => ({
+            target,
+            helpful: feedbackCounts.get(`${target}:helpful`) || 0,
+            needsUpdate: feedbackCounts.get(`${target}:needs_update`) || 0
+        })),
         daily: daily.map(item => ({
             date: item.day,
             visits: Number(item.visits || 0),
@@ -160,6 +173,7 @@ async function getPublicSummary(env, origin) {
     const database = env.ANALYTICS_DB;
     const { day } = getCairoDateParts();
     const now = Math.floor(Date.now() / 1000);
+    await database.prepare("DELETE FROM active_sessions WHERE last_seen < ?").bind(now - 120).run();
     const [todayResult, totalResult, activeResult] = await Promise.all([
         database.prepare("SELECT visits FROM daily_stats WHERE day = ?").bind(day).first(),
         database.prepare("SELECT visits FROM lifetime_stats WHERE id = 1").first(),

@@ -35,3 +35,11 @@ CREATE TABLE IF NOT EXISTS active_sessions (
 
 CREATE INDEX IF NOT EXISTS active_sessions_last_seen_idx ON active_sessions(last_seen);
 
+CREATE TABLE IF NOT EXISTS content_feedback (
+    day TEXT NOT NULL,
+    target TEXT NOT NULL CHECK(target IN ('office', 'hospital')),
+    answer TEXT NOT NULL CHECK(answer IN ('helpful', 'needs_update')),
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, target, answer)
+);
+

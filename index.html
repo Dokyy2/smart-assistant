@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" href="assets/images/assistant-logo.png">
     <link rel="apple-touch-icon" href="assets/images/assistant-logo.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles/main.css?v=20261218-2">
+    <link rel="stylesheet" href="styles/main.css?v=20261218-3">
     <link rel="stylesheet" href="styles/visual-overrides.css?v=20261218-1">
 </head>
 <body>
@@ -260,6 +260,24 @@
                     <span aria-hidden="true">📍</span> فتح الموقع الجغرافي
                 </a>
                 <button id="officeFavoriteBtn" class="office-favorite-button" type="button" data-action="toggle-office-favorite"><span aria-hidden="true">☆</span> حفظ كمكتبي المعتاد</button>
+                <section class="office-visit-prep" aria-labelledby="officeVisitPrepTitle">
+                    <h3 id="officeVisitPrepTitle"><span aria-hidden="true">🧭</span> قبل ما تروح</h3>
+                    <ul>
+                        <li>راجع المنطقة والعنوان وافتح الموقع الجغرافي للتأكد من الطريق.</li>
+                        <li id="officeVisitPrepContact">لو رقم التواصل ظاهر، اتصل للتأكد من الخدمة قبل التحرك.</li>
+                        <li>اسأل عن المستندات المطلوبة للخدمة التي تحتاجها؛ المتطلبات قد تختلف حسب الحالة.</li>
+                    </ul>
+                    <p id="officeModalSource" class="office-source-meta"></p>
+                    <p class="office-hours-note">مواعيد العمل غير مدرجة في القائمة؛ يُرجى التأكد من الجهة قبل التوجه.</p>
+                </section>
+                <section class="office-content-feedback" aria-labelledby="officeFeedbackTitle">
+                    <h3 id="officeFeedbackTitle">ساعدتك المعلومة؟</h3>
+                    <div class="office-feedback-actions">
+                        <button type="button" data-content-feedback="helpful">👍 نعم</button>
+                        <button type="button" data-content-feedback="needs_update">⚠️ تحتاج مراجعة</button>
+                    </div>
+                    <p id="officeFeedbackStatus" role="status" aria-live="polite">تقييم مجهول لتحسين الدليل، بدون اسم أو تعليق.</p>
+                </section>
                 <p class="office-modal-note">يُفضّل التأكد من المكتب قبل التوجه إليه.</p>
             </div>
         </div>
@@ -305,7 +323,7 @@
     <script src="data/ai-config.js?v=20260731-1"></script>
     <script src="data/analytics-config.js?v=20261218-1"></script>
     <script src="scripts/ai-api.js?v=20260731-1"></script>
-    <script src="scripts/app.js?v=20261218-2"></script>
+    <script src="scripts/app.js?v=20261218-3"></script>
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ea56f62aae7f4700bb12c3aa8dab5efd"}'></script>
 </body>
 </html>

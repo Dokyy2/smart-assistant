@@ -1,11 +1,11 @@
-const CACHE_NAME = "health-assistant-20261218-2";
+const CACHE_NAME = "health-assistant-20261218-3";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles/main.css?v=20261218-2",
+  "./styles/main.css?v=20261218-3",
   "./styles/visual-overrides.css?v=20261218-1",
-  "./scripts/app.js?v=20261218-2",
+  "./scripts/app.js?v=20261218-3",
   "./data/analytics-config.js?v=20261218-1",
   "./scripts/ai-api.js?v=20260731-1",
   "./data/ai-config.js?v=20260731-1",
