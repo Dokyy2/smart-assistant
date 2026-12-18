@@ -80,10 +80,25 @@ async function recordEvent(request, env, origin) {
         await database.batch([
             database.prepare("INSERT INTO daily_stats (day, visits, duration_seconds, duration_sessions) VALUES (?, 1, 0, 0) ON CONFLICT(day) DO UPDATE SET visits = visits + 1").bind(day),
             database.prepare("INSERT INTO hourly_stats (day, hour, visits) VALUES (?, ?, 1) ON CONFLICT(day, hour) DO UPDATE SET visits = visits + 1").bind(day, hour),
+            database.prepare("UPDATE lifetime_stats SET visits = visits + 1 WHERE id = 1"),
             database.prepare("DELETE FROM service_stats WHERE day < ?").bind(retentionStart),
             database.prepare("DELETE FROM hourly_stats WHERE day < ?").bind(retentionStart),
             database.prepare("DELETE FROM daily_stats WHERE day < ?").bind(retentionStart)
         ]);
+        return jsonResponse({ accepted: true }, 202, origin, env);
+    }
+
+    if ((event.type === "presence" || event.type === "leave") && typeof event.sessionId === "string" && /^[a-f0-9]{32}$/i.test(event.sessionId)) {
+        const sessionId = event.sessionId.toLowerCase();
+        if (event.type === "leave") {
+            await database.prepare("DELETE FROM active_sessions WHERE session_id = ?").bind(sessionId).run();
+        } else {
+            const now = Math.floor(Date.now() / 1000);
+            await database.batch([
+                database.prepare("INSERT INTO active_sessions (session_id, last_seen) VALUES (?, ?) ON CONFLICT(session_id) DO UPDATE SET last_seen = excluded.last_seen").bind(sessionId, now),
+                database.prepare("DELETE FROM active_sessions WHERE last_seen < ?").bind(now - 120)
+            ]);
+        }
         return jsonResponse({ accepted: true }, 202, origin, env);
     }
 
@@ -141,6 +156,22 @@ async function getSummary(request, env, origin) {
     return jsonResponse(summary, 200, origin, env);
 }
 
+async function getPublicSummary(env, origin) {
+    const database = env.ANALYTICS_DB;
+    const { day } = getCairoDateParts();
+    const now = Math.floor(Date.now() / 1000);
+    const [todayResult, totalResult, activeResult] = await Promise.all([
+        database.prepare("SELECT visits FROM daily_stats WHERE day = ?").bind(day).first(),
+        database.prepare("SELECT visits FROM lifetime_stats WHERE id = 1").first(),
+        database.prepare("SELECT COUNT(*) AS activeNow FROM active_sessions WHERE last_seen >= ?").bind(now - 120).first()
+    ]);
+    return jsonResponse({
+        activeNow: Number(activeResult?.activeNow || 0),
+        todayVisits: Number(todayResult?.visits || 0),
+        totalVisits: Number(totalResult?.visits || 0)
+    }, 200, origin, env);
+}
+
 function getRetentionStartForRange(day, days) {
     const [year, month, date] = day.split("-").map(Number);
     return new Date(Date.UTC(year, month - 1, date - days + 1)).toISOString().slice(0, 10);
@@ -162,6 +193,13 @@ export default {
                 return jsonResponse({ error: "Analytics storage is unavailable." }, 503, origin, env);
             }
         }
+        if (url.pathname === "/api/analytics/public-summary" && request.method === "GET") {
+            try {
+                return await getPublicSummary(env, origin);
+            } catch {
+                return jsonResponse({ error: "Unable to load public statistics." }, 503, origin, env);
+            }
+        }
         if (url.pathname === "/api/analytics/summary" && request.method === "GET") {
             try {
                 return await getSummary(request, env, origin);
@@ -172,3 +210,4 @@ export default {
         return jsonResponse({ error: "Not found." }, 404, origin, env);
     }
 };
+

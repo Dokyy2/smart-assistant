@@ -16,6 +16,9 @@ To connect ongoing deployments to GitHub, open **Workers & Pages → smart-assis
 
 ## 3. Connect the website
 
-The site config is set to `enabled: true` and the Worker's HTTPS address. Commit and push the site files to GitHub Pages to start collection. Then open `admin/analytics.html` and enter the admin token to see aggregate statistics.
+The site config is set to `enabled: true` and the Worker's HTTPS address. The home page also loads Cloudflare Web Analytics for the `dokyy2.github.io` hostname; this snippet is placed only in this project. Use the `/smart-assistant/` path filter in the Cloudflare Web Analytics dashboard if you need to narrow its view.
+
+The homepage counters show active tabs seen within the last two minutes, today's page loads, and lifetime page loads since collection began. The active counter uses a short-lived random tab token stored in `sessionStorage`; it is not a device or person identifier. Then open `admin/analytics.html` and enter the admin token to see detailed aggregates.
 
 Do not enable collection until the Worker is deployed and its D1 tables are initialized. The database stores daily and hourly totals and fixed-catalog service counts for up to 365 days.
+

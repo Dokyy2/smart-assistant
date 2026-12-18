@@ -535,6 +535,16 @@ button {
     animation: statLivePulse 2s ease-in-out infinite;
 }
 
+.audience-stats-note {
+    grid-column: 1 / -1;
+    margin-top: -2px;
+    color: var(--muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+}
+
 @keyframes statLivePulse {
     0%, 100% { transform: scale(0.96); opacity: 0.72; }
     50% { transform: scale(1.08); opacity: 1; }
@@ -3636,3 +3646,4 @@ body.vaccine-modal-open {
     .hospital-area-grid .area-choice,.hospital-item,.menu-panel.is-returning .service-btn { animation:none!important; }
     .assistant-panel { transition:none!important; }
 }
+

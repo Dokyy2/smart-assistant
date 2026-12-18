@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" href="assets/images/assistant-logo.png">
     <link rel="apple-touch-icon" href="assets/images/assistant-logo.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles/main.css?v=20261012-10">
+    <link rel="stylesheet" href="styles/main.css?v=20261218-2">
     <link rel="stylesheet" href="styles/visual-overrides.css?v=20261218-1">
 </head>
 <body>
@@ -124,18 +124,19 @@
 
             <section class="audience-stats" aria-label="إحصائيات استخدام المساعد">
                 <div class="audience-stat">
-                    <span class="stat-label">الموجودين الآن</span>
+                    <span class="stat-label">نشطون الآن</span>
                     <strong id="onlineNowCount">--</strong>
-                    <small class="stat-note">تحديث مباشر</small>
+                    <small class="stat-note">خلال آخر دقيقتين</small>
                 </div>
                 <div class="audience-stat">
-                    <span class="stat-label">مستخدمين اليوم</span>
+                    <span class="stat-label">زيارات اليوم</span>
                     <strong id="todayUsersCount">--</strong>
                 </div>
                 <div class="audience-stat">
-                    <span class="stat-label">إجمالي المستخدمين</span>
+                    <span class="stat-label">إجمالي الزيارات</span>
                     <strong id="totalUsersCount">--</strong>
                 </div>
+                <small class="audience-stats-note">العدادات تعرض زيارات وجلسات نشطة، وليس عدد أشخاص معروفين.</small>
             </section>
 
             <div class="calm-separator" aria-hidden="true">
@@ -304,6 +305,8 @@
     <script src="data/ai-config.js?v=20260731-1"></script>
     <script src="data/analytics-config.js?v=20261218-1"></script>
     <script src="scripts/ai-api.js?v=20260731-1"></script>
-    <script src="scripts/app.js?v=20261218-1"></script>
+    <script src="scripts/app.js?v=20261218-2"></script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ea56f62aae7f4700bb12c3aa8dab5efd"}'></script>
 </body>
 </html>
+

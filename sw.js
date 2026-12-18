@@ -1,11 +1,11 @@
-const CACHE_NAME = "health-assistant-20261218-1";
+const CACHE_NAME = "health-assistant-20261218-2";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles/main.css?v=20261012-10",
+  "./styles/main.css?v=20261218-2",
   "./styles/visual-overrides.css?v=20261218-1",
-  "./scripts/app.js?v=20261218-1",
+  "./scripts/app.js?v=20261218-2",
   "./data/analytics-config.js?v=20261218-1",
   "./scripts/ai-api.js?v=20260731-1",
   "./data/ai-config.js?v=20260731-1",
@@ -76,3 +76,4 @@ self.addEventListener("fetch", event => {
     caches.match(event.request).then(cached => cached || fetch(event.request))
   );
 });
+

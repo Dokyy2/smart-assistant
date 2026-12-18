@@ -19,3 +19,19 @@ CREATE TABLE IF NOT EXISTS service_stats (
     count INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (day, hour, service_name)
 );
+
+CREATE TABLE IF NOT EXISTS lifetime_stats (
+    id INTEGER PRIMARY KEY CHECK(id = 1),
+    visits INTEGER NOT NULL DEFAULT 0
+);
+
+INSERT OR IGNORE INTO lifetime_stats (id, visits)
+SELECT 1, COALESCE(SUM(visits), 0) FROM daily_stats;
+
+CREATE TABLE IF NOT EXISTS active_sessions (
+    session_id TEXT PRIMARY KEY,
+    last_seen INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS active_sessions_last_seen_idx ON active_sessions(last_seen);
+
