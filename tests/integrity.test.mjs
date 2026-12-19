@@ -34,10 +34,22 @@ test("service-worker precache references exist", () => {
 });
 
 test("trust and speed regressions stay fixed", () => {
-  const app = read("scripts/app.js");
+  const app = read("scripts/features/assistant.js") + read("scripts/app.js");
   assert.equal(app.includes("updateAudienceStats"), false);
   assert.equal(app.includes("STATS_STEP_VALUE"), false);
   assert.equal(app.includes("setTimeout(finishSplash, 4800)"), false);
   assert.equal(app.includes("}, 4100);"), false);
   assert.match(read("data/ai-config.js"), /enabled:\s*false/);
+});
+
+test("organized modules and design system are wired", () => {
+  const index = read("index.html");
+  for (const file of ["scripts/core/state.js", "scripts/features/search-engine.js", "scripts/features/assistant.js", "styles/main.css"]) {
+    assert.ok(index.includes(file), file);
+    assert.ok(exists(file), file);
+  }
+  assert.equal(index.includes("visual-overrides.css"), false);
+  for (const file of ["docs/ARCHITECTURE.md", "docs/DESIGN-SYSTEM.md", "docs/ROADMAP.md", "tools/validate-data.mjs"]) {
+    assert.ok(exists(file), file);
+  }
 });

@@ -6,8 +6,7 @@ import vm from "node:vm";
 globalThis.window = {};
 vm.runInThisContext(fs.readFileSync(new URL("../data/services.js", import.meta.url), "utf8"));
 globalThis.services = globalThis.window.services;
-const app = fs.readFileSync(new URL("../scripts/app.js", import.meta.url), "utf8");
-const segment = app.slice(app.indexOf("function normalize"), app.indexOf("function getExtraIntro"));
+const segment = fs.readFileSync(new URL("../scripts/features/search-engine.js", import.meta.url), "utf8");
 vm.runInThisContext(segment);
 
 const top = text => detectServices(text)[0]?.name;

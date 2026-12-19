@@ -1,4 +1,4 @@
-const CACHE_NAME = "health-assistant-20261220-1";
+const CACHE_NAME = "health-assistant-20261220-2";
 
 // Precache only the small app shell. Gallery images, audio, PDFs and the
 // admin pages are cached at runtime after the user actually opens them, so
@@ -7,9 +7,24 @@ const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./styles/main.css?v=20261220-1",
-  "./styles/visual-overrides.css?v=20261220-1",
-  "./scripts/app.js?v=20261220-1",
+  "./styles/main.css?v=20261220-2",
+  "./styles/tokens.css?v=20261220-2",
+  "./styles/base.css?v=20261220-2",
+  "./styles/layout.css?v=20261220-2",
+  "./styles/components.css?v=20261220-2",
+  "./styles/assistant.css?v=20261220-2",
+  "./styles/responsive.css?v=20261220-2",
+  "./scripts/core/state.js?v=20261220-2",
+  "./scripts/core/analytics.js?v=20261220-2",
+  "./scripts/features/home.js?v=20261220-2",
+  "./scripts/features/directories.js?v=20261220-2",
+  "./scripts/features/tools.js?v=20261220-2",
+  "./scripts/features/vaccines.js?v=20261220-2",
+  "./scripts/features/emergency.js?v=20261220-2",
+  "./scripts/features/image-viewer.js?v=20261220-2",
+  "./scripts/features/search-engine.js?v=20261220-2",
+  "./scripts/features/assistant.js?v=20261220-2",
+  "./scripts/app.js?v=20261220-2",
   "./scripts/ai-api.js?v=20260731-1",
   "./data/ai-config.js?v=20261220-1",
   "./data/analytics-config.js?v=20261218-1",

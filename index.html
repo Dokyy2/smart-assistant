@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="المساعد الذكي لخدمات مكاتب الصحة: خدمة بسيطة وواضحة تساعد المواطن يعرف المطلوب بسرعة.">
+    <meta name="description" content="دليل عربي واضح لخدمات مكاتب الصحة في القاهرة: المستندات والخطوات والعناوين والتطعيمات في مكان واحد.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="المساعد الذكي - مكاتب الصحة">
-    <meta property="og:description" content="من حقك تعرف ومن واجبنا نساعدك.">
+    <meta property="og:description" content="من حقك تعرف، ومن واجبنا نساعدك.">
     <meta property="og:image" content="assets/images/assistant-logo.png">
     <meta property="og:image:secure_url" content="assets/images/assistant-logo.png">
     <meta property="og:image:type" content="image/png">
@@ -16,152 +16,116 @@
     <link rel="image_src" href="assets/images/assistant-logo.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="المساعد الذكي - مكاتب الصحة">
-    <meta name="twitter:description" content="من حقك تعرف ومن واجبنا نساعدك.">
+    <meta name="twitter:description" content="من حقك تعرف، ومن واجبنا نساعدك.">
     <meta name="twitter:image" content="assets/images/assistant-logo.png">
     <meta name="twitter:image:alt" content="شعار المساعد الذكي">
-    <meta name="theme-color" content="#071522">
+    <meta name="theme-color" content="#0b3b4f">
     <title>المساعد الذكي - مكاتب الصحة</title>
     <link rel="icon" type="image/png" href="assets/images/assistant-logo.png">
     <link rel="apple-touch-icon" href="assets/images/assistant-logo.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles/main.css?v=20261220-1">
-    <link rel="stylesheet" href="styles/visual-overrides.css?v=20261220-1">
+    <link rel="stylesheet" href="styles/main.css?v=20261220-2">
 </head>
 <body>
+    <a class="skip-link" href="#menuPanel">تخطي إلى الخدمات</a>
+
     <div id="splash" class="splash" aria-label="شاشة بداية المساعد">
         <div class="splash-mark">
-            <p class="splash-kicker"><span aria-hidden="true"></span> دليلك لخدمات مكاتب الصحة</p>
-            <div class="splash-visual">
-                <span class="splash-visual-ring splash-visual-ring-one"></span>
-                <span class="splash-visual-ring splash-visual-ring-two"></span>
-                <span class="splash-visual-particle splash-visual-particle-one">💉</span>
-                <span class="splash-visual-particle splash-visual-particle-two">🩹</span>
-                <img src="assets/images/assistant-logo.svg" alt="شعار المساعد الذكي" class="splash-logo">
-            </div>
-            <div class="splash-welcome">
-                <p class="splash-slogan">من حقك تعرف <span aria-hidden="true">·</span> ومن واجبنا نساعدك</p>
-                <div class="splash-loader" aria-hidden="true"><span></span></div>
-            </div>
+            <img src="assets/images/assistant-logo.svg" alt="شعار المساعد الذكي" class="splash-logo">
+            <p class="splash-kicker">دليلك لخدمات مكاتب الصحة</p>
+            <p class="splash-slogan">من حقك تعرف · ومن واجبنا نساعدك</p>
+            <div class="splash-loader" aria-hidden="true"><span></span></div>
         </div>
     </div>
 
     <div id="readerApp" class="app is-loading">
         <header class="toolbar">
-            <div class="brand">
-                <img src="assets/images/assistant-logo.svg" alt="شعار المساعد الذكي" class="brand-logo">
-                <h1 class="brand-title">المساعد الذكي</h1>
-            </div>
-
+            <a class="brand" href="#" aria-label="المساعد الذكي - الرئيسية">
+                <img src="assets/images/assistant-logo.svg" alt="" class="brand-logo">
+                <span class="brand-copy">
+                    <strong class="brand-title">المساعد الذكي</strong>
+                    <small>خدمات مكاتب الصحة</small>
+                </span>
+            </a>
+            <nav class="main-nav" aria-label="أقسام الصفحة">
+                <a href="#menuPanel">الخدمات</a>
+                <a href="#smartTools">أدوات سريعة</a>
+                <a href="#globalSearch">البحث</a>
+            </nav>
             <div class="toolbar-tools">
-                <button id="homeButton" class="home-button" type="button" aria-label="الرئيسية" title="الرئيسية"><span aria-hidden="true">🏠</span></button>
+                <button id="homeButton" class="home-button" type="button" aria-label="الرئيسية" title="الرئيسية"><span aria-hidden="true">⌂</span></button>
                 <button id="seniorModeToggle" class="senior-mode-toggle" type="button" aria-pressed="false" aria-label="تكبير الخط"><span>تكبير</span><span class="senior-mode-mark" aria-hidden="true">A+</span></button>
             </div>
         </header>
 
         <main class="main">
-            <section class="hero" aria-label="رسالة ترحيب">
+            <section class="hero" aria-labelledby="heroTitle">
                 <div class="hero-copy">
-                    <p class="hello">أهلاً بيك <span aria-hidden="true">✦</span></p>
-                    <h2>خدماتك الصحية أقرب وأسهل</h2>
-                    <p>قولنا محتاج إيه، أو اختار الخدمة المناسبة ليك. هنمشي معاك خطوة بخطوة.</p>
-                    <div class="hero-copy-divider" aria-hidden="true"><span></span></div>
-                    <div class="hero-service-spotlight" aria-live="polite"><span>خدماتنا</span><strong id="heroServiceText">تسجيل المواليد</strong><small id="heroServiceDescription">جهّز إخطار المولود وبطاقتي الوالدين وقسيمة الزواج وصور المستندات.</small></div>
+                    <p class="eyebrow">دليل المواطن لخدمات مكاتب الصحة</p>
+                    <h2 id="heroTitle">اعرف المطلوب قبل ما تتحرك</h2>
+                    <p class="hero-lead">المستندات والخطوات والعناوين ومواعيد التطعيمات، مرتبة بلغة بسيطة عشان تخلّص خدمتك من أول مرة قدر الإمكان.</p>
                     <div class="hero-actions">
-                        <button id="heroAssistantBtn" class="hero-primary-action" type="button"><span aria-hidden="true">✦</span> اسأل المساعد</button>
-                        <a class="hero-secondary-action" href="#menuPanel">تصفح الخدمات <span aria-hidden="true">↓</span></a>
+                        <button id="heroAssistantBtn" class="hero-primary-action" type="button">اسأل المساعد</button>
+                        <a class="hero-secondary-action" href="#menuPanel">تصفح الخدمات</a>
                     </div>
+                    <ul class="hero-trust" aria-label="مميزات الدليل">
+                        <li>شرح بالعامية</li>
+                        <li>قوائم مستندات</li>
+                        <li>دليل مكاتب القاهرة</li>
+                    </ul>
                 </div>
-                <div class="hero-orbit" aria-hidden="true">
-                    <span class="hero-orbit-ring hero-orbit-ring-one"></span>
-                    <span class="hero-orbit-ring hero-orbit-ring-two"></span>
-                    <span class="hero-orbit-core"><img src="assets/images/assistant-logo.svg" alt=""></span>
-                    <span class="hero-orbit-node hero-orbit-node-one">👶</span>
-                    <span class="hero-orbit-node hero-orbit-node-two">💉</span>
-                    <span class="hero-orbit-node hero-orbit-node-three">🏥</span>
-                    <span class="hero-orbit-node hero-orbit-node-four">📍</span>
+                <div class="hero-panel" aria-label="ملخص الدليل">
+                    <div class="hero-panel-head">
+                        <img src="assets/images/assistant-logo.svg" alt="">
+                        <div><strong>خدمة أوضح، مشوار أقصر</strong><small>ابدأ من الخدمة اللي محتاجها</small></div>
+                    </div>
+                    <div class="hero-service-spotlight" aria-live="polite">
+                        <span>من الدليل</span>
+                        <strong id="heroServiceText">تسجيل المواليد</strong>
+                        <small id="heroServiceDescription">جهّز إخطار المولود وبطاقتي الوالدين وقسيمة الزواج وصور المستندات.</small>
+                    </div>
+                    <dl class="hero-metrics">
+                        <div><dt>مكتب صحة</dt><dd>132</dd></div>
+                        <div><dt>منطقة بالقاهرة</dt><dd>41</dd></div>
+                        <div><dt>خدمات رئيسية</dt><dd>8</dd></div>
+                    </dl>
                 </div>
             </section>
 
-            <div class="section-divider" aria-hidden="true"><span></span></div>
-
-            <section class="smart-tools" aria-label="أدوات المساعد السريعة">
-                <div class="smart-tools-head"><span>خدمات سريعة</span><small>اختصارات توفر عليك الوقت</small></div>
-                <div class="smart-tools-grid">
-                    <button class="smart-tool" type="button" data-tool="nearby"><span>📍</span>أقرب مكتب</button>
-                    <button class="smart-tool" type="button" data-tool="documents"><span>📄</span>ماذا أحتاج؟</button>
-                    <button class="smart-tool" type="button" data-tool="reminder"><span>🛡️</span>تطعيم طفلي</button>
-                    <button class="smart-tool tool-emergency" type="button" data-tool="emergency"><span>🚨</span>طوارئ الآن</button>
+            <section id="globalSearch" class="global-search" aria-labelledby="globalSearchTitle">
+                <div class="search-copy">
+                    <p class="eyebrow">بحث سريع</p>
+                    <h2 id="globalSearchTitle">بتدوّر على خدمة أو إجراء؟</h2>
+                    <p>اكتب كلمة أو جزءًا منها، مثل: تأمين صحي، غدة درقية، مستشفى، تطعيمات.</p>
                 </div>
-                <div id="personalAssistantStatus" class="personal-assistant-status hidden" aria-live="polite"></div>
+                <div class="search-control">
+                    <label class="global-search-label" for="globalServiceSearch">البحث عن خدمة أو إجراء</label>
+                    <div class="global-search-box">
+                        <input id="globalServiceSearch" type="search" autocomplete="off" placeholder="مثال: ورق شهادة الميلاد">
+                        <button id="globalSearchClear" class="global-search-clear hidden" type="button" aria-label="مسح البحث">×</button>
+                    </div>
+                    <div id="globalSearchResults" class="global-search-results hidden" aria-live="polite"></div>
+                </div>
             </section>
 
-            <section class="global-search" aria-label="البحث في خدمات الموقع">
-                <button id="installAppButton" class="app-install-entry" type="button" aria-label="إضافة المساعد إلى تطبيقات الهاتف">
-                    <span class="app-install-copy"><small>خليه قريب منك</small><strong>ضيف المساعد وسط تطبيقاتك</strong><span>اضغط هنا لإضافته للشاشة الرئيسية</span></span>
-                    <span class="install-apps-window" aria-hidden="true">
-                        <span class="install-apps-grid">
-                            <span class="install-app-tile">☎️</span><span class="install-app-tile">🗺️</span><span class="install-app-tile">📷</span>
-                            <span class="install-app-tile">🌤️</span><span class="install-app-tile install-assistant-tile"><img src="assets/images/assistant-logo.svg" alt=""></span><span class="install-app-tile">🎵</span>
-                            <span class="install-app-tile">📝</span><span class="install-app-tile">📅</span><span class="install-app-tile">⚙️</span>
-                        </span>
-                    </span>
-                </button>
-                <p class="global-search-guidance"><strong>💡 إرشاد</strong><span>اكتب كلمة أو جزءًا منها، مثل: تأمين صحي، غدة درقية، مستشفى، تطعيمات.</span></p>
-                <label class="global-search-label" for="globalServiceSearch">البحث عن خدمة أو إجراء</label>
-                <div class="global-search-box">
-                    <input id="globalServiceSearch" type="search" autocomplete="off" placeholder="اكتب كلمة للبحث في الموقع">
-                    <button id="globalSearchClear" class="global-search-clear hidden" type="button" aria-label="مسح البحث">×</button>
-                </div>
-                <div id="globalSearchResults" class="global-search-results hidden" aria-live="polite"></div>
-            </section>
-
-            <div class="section-divider section-divider-soft" aria-hidden="true"><span></span></div>
-
-            <section class="news-panel" aria-label="أخبار وتنبيهات">
-                <div class="news-label">تنبيهات</div>
-                <div class="ticker" id="ticker"></div>
-            </section>
-
-            <section class="audience-stats" aria-label="إحصائيات استخدام المساعد">
-                <div class="audience-stat">
-                    <span class="stat-label">نشطون الآن</span>
-                    <strong id="onlineNowCount">--</strong>
-                    <small class="stat-note">خلال آخر دقيقتين</small>
-                </div>
-                <div class="audience-stat">
-                    <span class="stat-label">زيارات اليوم</span>
-                    <strong id="todayUsersCount">--</strong>
-                </div>
-                <div class="audience-stat">
-                    <span class="stat-label">إجمالي الزيارات</span>
-                    <strong id="totalUsersCount">--</strong>
-                </div>
-                <small class="audience-stats-note">العدادات تعرض زيارات وجلسات نشطة، وليس عدد أشخاص معروفين.</small>
-            </section>
-
-            <div class="calm-separator" aria-hidden="true">
-                <span></span>
-            </div>
-
-            <section id="menuPanel" class="menu-panel" aria-label="الخدمات الرئيسية">
+            <section id="menuPanel" class="menu-panel" aria-labelledby="servicesTitle">
                 <div class="section-head">
-                    <h2>الخدمات الرئيسية</h2>
-                    <span>اختار الخدمة بضغطة واحدة</span>
+                    <div>
+                        <p class="eyebrow">ابدأ من هنا</p>
+                        <h2 id="servicesTitle">الخدمات الرئيسية</h2>
+                    </div>
+                    <span>اختار الخدمة وهنمشي معاك خطوة بخطوة</span>
                 </div>
-
                 <div id="servicesGrid" class="services-grid"></div>
+                <button id="showSearchBtn" class="secondary-btn" type="button">لم أجد ما أبحث عنه — اكتب سؤالك</button>
 
-                <button id="showSearchBtn" class="secondary-btn" type="button">
-                    <span aria-hidden="true">💬</span>
-                    لم أجد ما أبحث عنه
-                </button>
-
-                <div class="gallery-divider" aria-label="لمسات بصرية للمساعد">
-                    <span></span>
-                    <b>معرض المساعد</b>
-                    <span></span>
+                <div class="gallery-heading">
+                    <div>
+                        <p class="eyebrow">أدلة مصورة</p>
+                        <h3>شوف الخدمة قبل ما تبدأ</h3>
+                    </div>
+                    <span>اضغط على أي صورة لتكبيرها</span>
                 </div>
-
                 <section id="galleryStrip" class="gallery-strip" aria-label="صور توضيحية">
                     <div id="galleryTrack" class="gallery-track"></div>
                 </section>
@@ -170,6 +134,48 @@
                     <div class="input-with-voice"><input id="userInput" placeholder="اكتب اسم الخدمة، مثال: ورق الوفاة" autocomplete="off"><button class="voice-input hidden" type="button" data-voice-input="userInput" aria-label="اكتب سؤالك بالصوت" title="قد يتطلب إدخال الصوت اتصالًا بالإنترنت بحسب المتصفح">🎙️</button></div>
                     <button id="sendBtn" class="send-btn" type="button">إرسال</button>
                 </div>
+            </section>
+
+            <section id="smartTools" class="smart-tools" aria-labelledby="smartToolsTitle">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">اختصارات عملية</p>
+                        <h2 id="smartToolsTitle">أدوات توفر عليك الوقت</h2>
+                    </div>
+                    <span>الموقع والتذكير وقوائم المستندات في مكان واحد</span>
+                </div>
+                <div class="smart-tools-grid">
+                    <button class="smart-tool" type="button" data-tool="nearby"><span aria-hidden="true">◎</span><strong>أقرب مكتب</strong><small>ابحث حول موقعك</small></button>
+                    <button class="smart-tool" type="button" data-tool="documents"><span aria-hidden="true">▤</span><strong>ماذا أحتاج؟</strong><small>قائمة مستندات جاهزة</small></button>
+                    <button class="smart-tool" type="button" data-tool="reminder"><span aria-hidden="true">◷</span><strong>تطعيم طفلي</strong><small>تابع الجرعة القادمة</small></button>
+                    <button class="smart-tool tool-emergency" type="button" data-tool="emergency"><span aria-hidden="true">!</span><strong>طوارئ الآن</strong><small>المكاتب النبطشية</small></button>
+                </div>
+                <div id="personalAssistantStatus" class="personal-assistant-status hidden" aria-live="polite"></div>
+            </section>
+
+            <section class="insights-panel" aria-label="تنبيهات وإحصائيات الاستخدام">
+                <div class="news-panel">
+                    <div class="news-label">تنبيهات مهمة</div>
+                    <div class="ticker" id="ticker"></div>
+                </div>
+                <div class="audience-stats">
+                    <div class="audience-stat"><span class="stat-label">نشطون الآن</span><strong id="onlineNowCount">--</strong><small class="stat-note">خلال آخر دقيقتين</small></div>
+                    <div class="audience-stat"><span class="stat-label">زيارات اليوم</span><strong id="todayUsersCount">--</strong></div>
+                    <div class="audience-stat"><span class="stat-label">إجمالي الزيارات</span><strong id="totalUsersCount">--</strong></div>
+                    <small class="audience-stats-note">أعداد جلسات وزيارات حقيقية، وليست عدد أشخاص معروفين.</small>
+                </div>
+            </section>
+
+            <section class="install-section" aria-labelledby="installSectionTitle">
+                <div>
+                    <p class="eyebrow">على شاشتك الرئيسية</p>
+                    <h2 id="installSectionTitle">خلي المساعد قريب منك</h2>
+                    <p>ثبّته كتطبيق للوصول السريع، مع إمكانية استخدام أجزاء أساسية دون اتصال بعد أول زيارة.</p>
+                </div>
+                <button id="installAppButton" class="app-install-entry" type="button">
+                    <img src="assets/images/assistant-logo.svg" alt="">
+                    <span><strong>تثبيت المساعد</strong><small>إضافة إلى الشاشة الرئيسية</small></span>
+                </button>
             </section>
 
             <section id="assistantPanel" class="assistant-panel hidden" aria-label="رد المساعد">
@@ -207,7 +213,7 @@
     </button>
 
     <button id="introAudioFab" class="intro-audio-fab" type="button" aria-label="سماع رسالة ترحيب">
-        <span class="intro-audio-fab-icon" aria-hidden="true">🔊</span><span class="intro-audio-fab-label">اسمعني أشرحلك</span>
+        <span class="intro-audio-fab-icon" aria-hidden="true">▶</span><span class="intro-audio-fab-label">اسمعني أشرحلك</span>
     </button>
 
     <div id="assistantToolModal" class="assistant-tool-modal hidden" role="dialog" aria-modal="true" aria-labelledby="assistantToolModalTitle">
@@ -305,7 +311,7 @@
 
     <div id="installPrompt" class="install-prompt hidden" role="dialog" aria-modal="true" aria-labelledby="installPromptTitle">
         <div class="install-card">
-            <div id="installPromptIcon" class="install-icon" aria-hidden="true">📱</div>
+            <div id="installPromptIcon" class="install-icon" aria-hidden="true">＋</div>
             <h2 id="installPromptTitle">تحب تضيف المساعد لتطبيقاتك؟</h2>
             <p id="installPromptDescription">هيبقى ليه أيقونة على جهازك، وتقدر تفتحه بسرعة زي أي تطبيق.</p>
             <div class="install-actions">
@@ -324,7 +330,17 @@
     <script src="data/ai-config.js?v=20261220-1"></script>
     <script src="data/analytics-config.js?v=20261218-1"></script>
     <script src="scripts/ai-api.js?v=20260731-1"></script>
-    <script src="scripts/app.js?v=20261220-1"></script>
+    <script src="scripts/core/state.js?v=20261220-2"></script>
+    <script src="scripts/core/analytics.js?v=20261220-2"></script>
+    <script src="scripts/features/home.js?v=20261220-2"></script>
+    <script src="scripts/features/directories.js?v=20261220-2"></script>
+    <script src="scripts/features/tools.js?v=20261220-2"></script>
+    <script src="scripts/features/vaccines.js?v=20261220-2"></script>
+    <script src="scripts/features/emergency.js?v=20261220-2"></script>
+    <script src="scripts/features/image-viewer.js?v=20261220-2"></script>
+    <script src="scripts/features/search-engine.js?v=20261220-2"></script>
+    <script src="scripts/features/assistant.js?v=20261220-2"></script>
+    <script src="scripts/app.js?v=20261220-2"></script>
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ea56f62aae7f4700bb12c3aa8dab5efd"}'></script>
 </body>
 </html>
