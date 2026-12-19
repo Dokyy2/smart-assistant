@@ -100,4 +100,3 @@ document.getElementById("loadAnalytics").addEventListener("click", async () => {
         status.textContent = error.message || "تعذر الاتصال بالخادم.";
     }
 });
-

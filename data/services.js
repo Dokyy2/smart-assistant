@@ -13,7 +13,7 @@ window.services = [
             "المواليد", "لسه والدين", "مراتي ولدت", "قامت بالسلامة", "المولود الجديد",
             "شهادة ميلاد", "شهاده ميلاد", "اخطار ولادة", "إخطار ولادة", "تبليغ ولادة",
             "ورق المولود", "اسم الواد", "اكتب اسم", "اسم البت", "مواليد", "ميلتاد",
-            "ميلادد", "مولودد", "مبلاد", "مولوذ", "والدة", "والده", "ام", "اب",
+            "ميلادد", "مولودد", "مبلاد", "مولوذ", "والدة", "والده",
             "تجيل", "تسبيل", "سهاة", "شهاذة", "شهادت", "الواد", "البت", "العيل",
             "البيبي", "عايز اسمي", "تسجيل الواد", "تسجيل البت"
         ],
@@ -201,7 +201,7 @@ msg: `🌷 أهلاً بيكم<br><br>
         main: true,
         special: "",
         customView: "hospitals",
-        tutorial: "tutorials/hospitals/guide.pdf",
+        tutorial: "",
         media: { image: "", gallery: [], audio: "" },
         keywords: [
             "مستشفى", "مستشفيات", "المراكز الطبية", "وحدة صحية", "تخصصات", "مواعيد العمل"
@@ -216,7 +216,7 @@ msg: `🌷 أهلاً بيكم<br><br>
         main: true,
         special: "emergency",
         customView: "emergency",
-        tutorial: "tutorials/emergency/guide.pdf",
+        tutorial: "",
         media: { image: "", gallery: [], audio: "assets/audio/05 الاجازات والعطلات الرسمية.mp3" },
         keywords: [
             "طوارئ", "اجازة", "إجازة", "اجازه", "عطلة", "عطله", "رسمية", "المكتب مقفل",
@@ -239,7 +239,7 @@ msg: `🌷 أهلاً بيكم<br><br>
         desc: "كل الخدمات والإجراءات في ملف واحد",
         main: false,
         special: "",
-        tutorial: "tutorials/guide/guide.pdf",
+        tutorial: "",
         media: { image: "", gallery: [], audio: "" },
         keywords: [
             "دليل", "خدمات", "قائمة", "كتيب", "الكامل", "اجراءات", "فهرس", "كل الخدمات",
@@ -257,7 +257,7 @@ msg: `🌷 أهلاً بيكم<br><br>
         desc: "فكرة المساعد وطرق التواصل",
         main: false,
         special: "",
-        tutorial: "tutorials/about/guide.pdf",
+        tutorial: "",
         media: { image: "", gallery: [], audio: "" },
         keywords: [
             "اعرفني", "من انت", "مين انت", "بتعمل ايه",

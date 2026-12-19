@@ -21,4 +21,3 @@ The site config is set to `enabled: true` and the Worker's HTTPS address. The ho
 The homepage counters show active tabs seen within the last two minutes, today's page loads, and lifetime page loads since collection began. The active counter uses a short-lived random tab token stored in `sessionStorage`; it is not a device or person identifier. The details modal also accepts one anonymous helpful / needs-review vote per opening. Only daily totals by directory type and answer are stored. Open `admin/analytics.html` and enter the admin token to see detailed aggregates.
 
 Do not enable collection until the Worker is deployed and its D1 tables are initialized. The database stores daily and hourly totals, fixed-catalog service counts, and directory-feedback totals for up to 365 days. It does not store feedback text.
-

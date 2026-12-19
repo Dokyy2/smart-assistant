@@ -1,1 +1,8 @@
 server/.env
+.env
+.env.*
+!.env.example
+!server/.env.example
+node_modules/
+.DS_Store
+*.zip

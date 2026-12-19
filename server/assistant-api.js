@@ -21,6 +21,29 @@ const port = Number(process.env.PORT || 3000);
 const apiKey = process.env.OPENAI_API_KEY;
 const model = process.env.OPENAI_MODEL || "gpt-5.6-luna";
 const allowedOrigin = process.env.ALLOWED_ORIGIN || "";
+const rateLimitWindowMs = 60 * 1000;
+const rateLimitMaxRequests = 20;
+const requestBuckets = new Map();
+
+function isAllowedOrigin(origin) {
+    if (allowedOrigin) return origin === allowedOrigin;
+    if (!origin) return true;
+    try {
+        const { hostname } = new URL(origin);
+        return hostname === "localhost" || hostname === "127.0.0.1";
+    } catch {
+        return false;
+    }
+}
+
+function isRateLimited(request) {
+    const key = request.socket.remoteAddress || "unknown";
+    const now = Date.now();
+    const bucket = (requestBuckets.get(key) || []).filter(time => now - time < rateLimitWindowMs);
+    bucket.push(now);
+    requestBuckets.set(key, bucket);
+    return bucket.length > rateLimitMaxRequests;
+}
 
 const instructions = `You are a helpful Arabic assistant for Egyptian health-office services. Give clear, concise informational guidance in Egyptian Arabic when appropriate. Do not diagnose, prescribe, or handle emergencies: for urgent symptoms tell the user to seek emergency medical care immediately. If you are unsure about a local procedure, say so and suggest contacting the relevant health office.`;
 
@@ -40,7 +63,10 @@ function readBody(request) {
         let body = "";
         request.on("data", chunk => {
             body += chunk;
-            if (body.length > 16000) reject(new Error("Request is too large."));
+            if (body.length > 16000) {
+                reject(Object.assign(new Error("Request is too large."), { status: 413 }));
+                request.destroy();
+            }
         });
         request.on("end", () => resolve(body));
         request.on("error", reject);
@@ -69,8 +95,14 @@ http.createServer(async (request, response) => {
         return response.end();
     }
 
+    if (!isAllowedOrigin(origin)) {
+        return send(response, 403, { error: "Origin not allowed." }, origin);
+    }
     if (request.method !== "POST" || request.url !== "/api/assistant") {
         return send(response, 404, { error: "Not found." }, origin);
+    }
+    if (isRateLimited(request)) {
+        return send(response, 429, { error: "Too many requests. Please try again shortly." }, origin);
     }
     if (!apiKey) return send(response, 500, { error: "OPENAI_API_KEY is not configured on the server." }, origin);
 
@@ -78,6 +110,9 @@ http.createServer(async (request, response) => {
         const { message, history = [] } = JSON.parse(await readBody(request));
         if (typeof message !== "string" || !message.trim()) {
             return send(response, 400, { error: "A message is required." }, origin);
+        }
+        if (message.length > 2000) {
+            return send(response, 413, { error: "Message is too long." }, origin);
         }
 
         const safeHistory = Array.isArray(history) ? history.slice(-10) : [];
@@ -90,7 +125,8 @@ http.createServer(async (request, response) => {
         const apiResponse = await fetch("https://api.openai.com/v1/responses", {
             method: "POST",
             headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-            body: JSON.stringify({ model, instructions, input, max_output_tokens: 500 })
+            body: JSON.stringify({ model, instructions, input, max_output_tokens: 500 }),
+            signal: AbortSignal.timeout(20000)
         });
         const payload = await apiResponse.json();
         if (!apiResponse.ok) {
@@ -103,6 +139,6 @@ http.createServer(async (request, response) => {
         return send(response, 200, { reply }, origin);
     } catch (error) {
         console.error("Assistant API error:", error.message);
-        return send(response, 400, { error: "Unable to process this request." }, origin);
+        return send(response, error.status || 400, { error: "Unable to process this request." }, origin);
     }
 }).listen(port, () => console.log(`Health assistant API is listening on http://localhost:${port}`));

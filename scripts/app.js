@@ -111,9 +111,6 @@ let selectedOffice = null;
 let backTransitionTimer = 0;
 
 const INTRO_AUDIO_SRC = "assets/audio/00 المقدمة.mp3";
-const STATS_START_DATE = new Date("2026-06-20T00:00:00");
-const STATS_STEP_MS = 60 * 60 * 1000;
-const STATS_STEP_VALUE = 3;
 const INSTALL_CONFIRMED_KEY = "healthAssistantAppInstalled";
 const arabicNumberFormatter = new Intl.NumberFormat("ar-EG");
 const STORAGE_KEYS = {
@@ -341,8 +338,9 @@ function renderTicker() {
     const customAnnouncements = readStoredJson(STORAGE_KEYS.customAnnouncements, []).map(item => item.text).filter(Boolean);
     const shuffled = shuffleItems(announcements);
     const selected = [...customAnnouncements, ...fixedAnnouncements, ...shuffled.slice(0, Math.min(7, shuffled.length))];
-    const items = selected.map((text, index) => `<span class="ticker-item ${index < fixedAnnouncements.length ? "is-fixed" : ""}">${text}</span>`).join("");
-    ticker.innerHTML = `<div class="ticker-track">${items}${items}${items}${items}${items}${items}</div>`;
+    const items = selected.map((text, index) => `<span class="ticker-item ${index < fixedAnnouncements.length ? "is-fixed" : ""}">${escapeHtml(text)}</span>`).join("");
+    const duplicateItems = selected.map(text => `<span class="ticker-item" aria-hidden="true">${escapeHtml(text)}</span>`).join("");
+    ticker.innerHTML = `<div class="ticker-track">${items}${duplicateItems}${duplicateItems}${duplicateItems}${duplicateItems}${duplicateItems}</div>`;
     startTickerAutoScroll();
 }
 
@@ -366,14 +364,13 @@ function startTickerAutoScroll() {
 function renderGallery() {
     if (!galleryItems.length) return;
 
-    const cards = galleryItems.map((item, index) => `
-        <button class="gallery-card" type="button" data-gallery-index="${index}" data-gallery-src="${item.src}" data-gallery-title="${item.title}" data-gallery-alt="${item.alt}">
-            <img src="${item.src}" alt="${item.alt}">
-            <span>${item.title}</span>
+    const makeCards = (duplicate = false) => galleryItems.map((item, index) => `
+        <button class="gallery-card" type="button" data-gallery-index="${index}" data-gallery-src="${item.src}" data-gallery-title="${escapeHtml(item.title)}" data-gallery-alt="${escapeHtml(item.alt)}"${duplicate ? ' tabindex="-1" aria-hidden="true"' : ""}>
+            <img src="${item.src}" alt="${duplicate ? "" : escapeHtml(item.alt)}" loading="lazy" decoding="async" width="760" height="1024">
+            <span>${escapeHtml(item.title)}</span>
         </button>
     `).join("");
-
-    galleryTrack.innerHTML = `${cards}${cards}${cards}${cards}${cards}${cards}`;
+    galleryTrack.innerHTML = makeCards() + makeCards(true).repeat(5);
     startGalleryAutoScroll();
 }
 
@@ -590,10 +587,10 @@ function renderPersonalAssistantStatus() {
     if (!personalAssistantStatus) return;
     const favorite = getFavoriteOffice(), birthDate = localStorage.getItem(STORAGE_KEYS.vaccineBirthDate), next = birthDate ? getNextVaccineGroup(birthDate) : null;
     const parts = [];
-    if (favorite) parts.push(`<button type="button" data-tool="favorite-office">★ مكتبك: ${favorite.name}</button>`);
+    if (favorite) parts.push(`<button type="button" data-tool="favorite-office">★ مكتبك: ${escapeHtml(favorite.name)}</button>`);
     if (next?.group) parts.push(`<button type="button" data-tool="reminder">🛡️ ${next.complete ? "آخر جرعة مسجلة" : `التطعيم التالي: ${next.group.age}`}</button>`);
     Object.values(readJourneys()).forEach(journey => {
-        if (journey?.service) parts.push(`<button type="button" data-action="resume-journey" data-journey-service="${journey.service}">🧭 استكمل: ${journey.service}</button>`);
+        if (journey?.service) parts.push(`<button type="button" data-action="resume-journey" data-journey-service="${escapeHtml(journey.service)}">🧭 استكمل: ${escapeHtml(journey.service)}</button>`);
     });
     if (!navigator.onLine) parts.push('<span class="offline-status" role="status">أنت غير متصل؛ الخدمات الأساسية المحفوظة متاحة، وقد تحتاج الروابط الخارجية للإنترنت.</span>');
     personalAssistantStatus.innerHTML = parts.join(""); personalAssistantStatus.classList.toggle("hidden", !parts.length);
@@ -923,69 +920,117 @@ function changeZoom(change) {
 
 function normalize(text) {
     if (!text) return "";
-    return text
+    return String(text)
         .toLowerCase()
-        .replace(/[^\u0600-\u06FF\s]/g, "")
+        .replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+        .replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
         .replace(/ة/g, "ه")
         .replace(/ى/g, "ي")
-        .replace(/أ|إ|آ/g, "ا")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
         .trim();
 }
 
-function similarity(a, b) {
-    let matches = 0;
-    for (let i = 0; i < Math.min(a.length, b.length); i++) {
-        if (a[i] === b[i]) matches++;
+function canonicalToken(token) {
+    let value = token;
+    if (value.length > 4 && value.startsWith("ال")) value = value.slice(2);
+    if (value.length > 5 && /(ها|هم|هن|نا|كم|كن)$/.test(value)) value = value.slice(0, -2);
+    else if (value.length > 4 && /[هي]$/.test(value)) value = value.slice(0, -1);
+    return value;
+}
+
+function editDistance(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    const previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+    for (let i = 1; i <= a.length; i++) {
+        let diagonal = previous[0];
+        previous[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+            const above = previous[j];
+            previous[j] = Math.min(
+                previous[j] + 1,
+                previous[j - 1] + 1,
+                diagonal + (a[i - 1] === b[j - 1] ? 0 : 1)
+            );
+            diagonal = above;
+        }
     }
-    return matches / Math.max(a.length, b.length);
+    return previous[b.length];
 }
 
 function detectServices(text) {
     const normText = normalize(text);
     if (!normText) return [];
-
+    const paddedText = ` ${normText} `;
+    const tokens = normText.split(" ").filter(Boolean);
+    const canonicalTokens = tokens.map(canonicalToken);
     const results = [];
 
-    if (["جمعه", "عيد", "اجازه", "طوارئ"].some(word => normText.includes(word))) {
-        results.push({ name: "خدمات الطوارئ", score: 150 });
+    if (["جمعه", "عيد", "اجازه", "طوارئ", "نبطشيه"].some(word => paddedText.includes(` ${word} `))) {
+        results.push({ name: "خدمات الطوارئ", score: 90 });
     }
 
     services.forEach(service => {
         let score = 0;
-        let hasExactMatch = false;
-
-        service.keywords.forEach(keyword => {
+        const seenKeywords = new Set();
+        (service.keywords || []).forEach(keyword => {
             const normKey = normalize(keyword);
+            if (!normKey || seenKeywords.has(normKey)) return;
+            seenKeywords.add(normKey);
+            const keyTokens = normKey.split(" ").filter(Boolean);
 
-            if (normText.includes(normKey)) {
-                score += 100;
-                hasExactMatch = true;
+            if (keyTokens.length > 1) {
+                if (paddedText.includes(` ${normKey} `)) score += 120 + Math.min(30, normKey.length);
+                return;
             }
 
-            if (!hasExactMatch) {
-                normText.split(" ").forEach(word => {
-                    if (word.length >= 4 && similarity(word, normKey) > 0.85) {
-                        score += 10;
-                    }
-                });
-            }
+            const key = canonicalToken(normKey);
+            if (key.length < 3) return;
+            let best = 0;
+            canonicalTokens.forEach(token => {
+                if (token === key) best = Math.max(best, 85);
+                else if (key.length >= 4 && token.length >= 4 && (token.startsWith(key) || key.startsWith(token))) best = Math.max(best, 58);
+                else if (key.length >= 5 && token.length >= 5 && editDistance(token, key) <= 1) best = Math.max(best, 38);
+            });
+            score += best;
         });
 
-        if (score > 0) {
+        if (score >= 55) {
             const existing = results.find(result => result.name === service.name);
-            if (existing) existing.score += score;
+            if (existing) existing.score = Math.max(existing.score, score);
             else results.push({ name: service.name, score });
         }
     });
 
     results.sort((a, b) => b.score - a.score);
+    if (!results.length) return [];
+    const cutoff = Math.max(55, results[0].score * 0.65);
+    return results.filter(result => result.score >= cutoff);
+}
 
-    if (results.length > 1) {
-        const topScore = results[0].score;
-        return results.filter(result => result.score >= topScore * 0.5);
-    }
+function isUrgentMedicalText(text) {
+    const normText = normalize(text);
+    if (!normText) return false;
+    const urgentPhrases = [
+        "الم في الصدر", "وجع في الصدر", "وجع صدر", "مش قادر اتنفس",
+        "صعوبه في التنفس", "صعوبه تنفس", "ضيق تنفس", "فقد الوعي",
+        "فقدان الوعي", "اغماء", "نزيف شديد", "تشنجات", "تشنج",
+        "جلطه", "شلل مفاجئ", "تسمم", "جرعه زائده", "حروق شديده",
+        "حادث خطير", "انتحار", "اقتل نفسي", "اموت نفسي"
+    ];
+    if (urgentPhrases.some(phrase => normText.includes(phrase))) return true;
+    return normText.includes("صدر") && (normText.includes("تنفس") || normText.includes("اتنفس"));
+}
 
-    return results;
+function urgentMedicalMessage() {
+    return `<span class="response-title">🚨 دي علامة محتاجة مساعدة فورية</span>
+        لو الأعراض دي موجودة دلوقتي، ما تستناش رد المساعد. اتصل بالإسعاف فورًا أو روح لأقرب قسم طوارئ، وخلي حد قريب منك يساعدك.<br><br>
+        <a href="tel:123" class="btn-link">اتصل بالإسعاف 123</a>
+        <button class="option-btn" type="button" data-service="المستشفيات التابعة لمكاتب الصحة">شوف أقرب مستشفى في الدليل</button>`;
 }
 
 function getExtraIntro(serviceName, originalText) {
@@ -1103,7 +1148,7 @@ function selectService(serviceName, originalText = "", addUserChoice = true, res
             audio: service.media?.audio || "",
             typewriter: true
         });
-    }, 4100);
+    }, 250);
 }
 
 function getAssistantWelcome() {
@@ -1150,7 +1195,7 @@ function typeMessageContent(message) {
         node.nodeValue = "";
     }
     if (!totalCharacters) return;
-    const delay = Math.max(7, Math.min(24, 4800 / totalCharacters));
+    const delay = Math.max(2, Math.min(12, 900 / totalCharacters));
     let entryIndex = 0;
     let characterIndex = 0;
     const typeNext = () => {
@@ -1355,45 +1400,6 @@ function updateClock() {
     });
 }
 
-function updateAudienceStats() {
-    if (!onlineNowCount || !todayUsersCount || !totalUsersCount) return;
-
-    try {
-        const now = new Date();
-        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const dayNumber = Math.max(0, Math.floor((todayStart - STATS_START_DATE) / (24 * 60 * 60 * 1000)));
-        const currentStep = Math.floor((now - todayStart) / STATS_STEP_MS);
-        const increment = currentStep * STATS_STEP_VALUE;
-        const totalSteps = Math.max(0, Math.floor((now - STATS_START_DATE) / STATS_STEP_MS));
-
-        const onlineNow = 2 + ((currentStep + dayNumber) % 3);
-        const todayUsers = 6 + increment;
-        const totalUsers = 350 + (totalSteps * STATS_STEP_VALUE);
-
-        if (![onlineNow, todayUsers, totalUsers].every(Number.isFinite)) {
-            throw new Error("Stats unavailable");
-        }
-
-        setStatText(onlineNowCount, arabicNumberFormatter.format(onlineNow));
-        setStatText(todayUsersCount, arabicNumberFormatter.format(todayUsers));
-        setStatText(totalUsersCount, arabicNumberFormatter.format(totalUsers));
-    } catch {
-        setStatText(onlineNowCount, "—");
-        setStatText(todayUsersCount, "—");
-        setStatText(totalUsersCount, "—");
-    }
-}
-
-function setStatText(element, value) {
-    if (!element || element.textContent === value) return;
-
-    element.classList.add("is-changing");
-    window.setTimeout(() => {
-        element.textContent = value;
-        element.classList.remove("is-changing");
-    }, 160);
-}
-
 function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#071522" : "#1769d1");
@@ -1408,7 +1414,7 @@ function initTheme() {
 function finishSplash() {
     splash.classList.add("is-closing");
     readerApp.classList.remove("is-loading");
-    window.setTimeout(() => splash.classList.add("is-hidden"), 850);
+    window.setTimeout(() => splash.classList.add("is-hidden"), 450);
 }
 
 function registerServiceWorker() {
@@ -1531,33 +1537,33 @@ function handleSend() {
 }
 
 async function respondToUser(text) {
+    if (isUrgentMedicalText(text)) {
+        addMessage(urgentMedicalMessage(), "bot", "service-response response-emergency", { hideSpeak: true });
+        return;
+    }
     showTyping();
 
     try {
         const reply = await window.healthAssistantApi?.askAssistant(text, aiConversation);
-        await new Promise(resolve => setTimeout(resolve, 3000));
         removeTyping();
         addPlainAssistantMessage(reply);
         aiConversation.push({ role: "user", content: text }, { role: "assistant", content: reply });
         aiConversation = aiConversation.slice(-10);
     } catch (error) {
         console.warn("AI assistant unavailable; using local service matching.", error);
-        if (detectServices(text).length === 1) {
-            removeTyping();
-            respondLocally(text);
-        } else {
-            setTimeout(() => {
-                removeTyping();
-                respondLocally(text);
-            }, 3000);
-        }
+        removeTyping();
+        respondLocally(text);
     }
 }
 
 function respondLocally(text) {
+    if (isUrgentMedicalText(text)) {
+        addMessage(urgentMedicalMessage(), "bot", "service-response response-emergency", { hideSpeak: true });
+        return;
+    }
     const matches = detectServices(text);
     if (matches.length > 1) {
-        let html = "Found more than one relevant service. Choose the service you need:<br>";
+        let html = "لقيت أكتر من خدمة قريبة من طلبك. اختار الخدمة اللي تقصدها:<br>";
         matches.forEach(match => {
             const service = serviceByName.get(match.name);
             html += `<button class="option-btn" type="button" data-service="${match.name}">${service.icon} ${match.name}</button>`;
@@ -1598,10 +1604,10 @@ function addPlainAssistantMessage(text) {
     let position = 0;
     const typeNext = () => {
         if (!div.isConnected) return;
-        position = Math.min(position + 1, characters.length);
+        position = Math.min(position + Math.max(1, Math.ceil(characters.length / 160)), characters.length);
         responseText.textContent = characters.slice(0, position).join("");
         if (position < characters.length) {
-            window.setTimeout(typeNext, 24);
+            window.setTimeout(typeNext, 8);
         } else {
             caret.remove();
         }
@@ -2139,8 +2145,6 @@ window.addEventListener("load", () => {
     renderTicker();
     renderGallery();
     initScrollMotion();
-    updateAudienceStats();
-    setInterval(updateAudienceStats, 60 * 1000);
     const heroServiceText = document.getElementById("heroServiceText");
     const heroServiceDescription = document.getElementById("heroServiceDescription");
     const spotlightServices = [
@@ -2194,6 +2198,5 @@ window.addEventListener("load", () => {
     if (!history.state?.healthAssistantBase) history.pushState({ healthAssistantBase: true }, "", location.href);
     registerServiceWorker();
     initAnonymousAnalytics();
-    setTimeout(finishSplash, 4800);
+    setTimeout(finishSplash, 700);
 });
-

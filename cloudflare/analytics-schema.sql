@@ -42,4 +42,3 @@ CREATE TABLE IF NOT EXISTS content_feedback (
     count INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (day, target, answer)
 );
-

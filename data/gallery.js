@@ -1,27 +1,7 @@
 window.galleryItems = [
-    {
-        src: "assets/images/01.png",
-        title: "شهادة الميلاد",
-        alt: "صورة إرشادية من معرض المساعد رقم 1"
-    },
-    {
-        src: "assets/images/02.png",
-        title: "شهادة الوفاة",
-        alt: "صورة إرشادية من معرض المساعد رقم 2"
-    },
-    {
-        src: "assets/images/03.png",
-        title: "التطعيمات",
-        alt: "صورة إرشادية من معرض المساعد رقم 3"
-    },
-    {
-        src: "assets/images/04.png",
-        title: "تنمية الاسرة",
-        alt: "صورة إرشادية من معرض المساعد رقم 4"
-    },
-    {
-        src: "assets/images/05.png",
-        title: "التأمين الصحى",
-        alt: "صورة إرشادية من معرض المساعد رقم 5"
-    }
+    { src: "assets/images/gallery-01.svg", title: "شهادة الميلاد", alt: "غلاف إرشادي لخدمة تسجيل المواليد" },
+    { src: "assets/images/gallery-02.svg", title: "شهادة الوفاة", alt: "غلاف إرشادي لخدمة تسجيل الوفيات" },
+    { src: "assets/images/gallery-03.svg", title: "التطعيمات", alt: "غلاف إرشادي لخدمة تطعيمات الأطفال" },
+    { src: "assets/images/gallery-04.svg", title: "تنمية الأسرة", alt: "غلاف إرشادي لخدمات تنظيم الأسرة" },
+    { src: "assets/images/gallery-05.svg", title: "التأمين الصحي", alt: "غلاف إرشادي لخدمة التأمين الصحي" }
 ];
