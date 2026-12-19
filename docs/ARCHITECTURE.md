@@ -5,7 +5,7 @@
 
 ## خريطة المجلدات
 - `index.html`: هيكل الصفحة الرئيسية والنوافذ.
-- `styles/`: نظام التصميم مقسمًا إلى tokens وbase وlayout وcomponents وassistant وresponsive.
+- `styles/`: التصميم الأصلي في main وvisual-overrides، وطبقة حركة الكروت في animated-polish.
 - `scripts/core/`: الحالة المشتركة ومراجع DOM والإحصاءات.
 - `scripts/features/`: وحدات حسب المسؤولية: الصفحة الرئيسية، الأدلة، الأدوات، التطعيمات، الطوارئ، عارض الصور، محرك البحث، والمساعد.
 - `scripts/app.js`: ربط الأحداث والتشغيل فقط.

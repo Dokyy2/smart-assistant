@@ -42,13 +42,12 @@ test("trust and speed regressions stay fixed", () => {
   assert.match(read("data/ai-config.js"), /enabled:\s*false/);
 });
 
-test("organized modules and design system are wired", () => {
+test("organized modules and original animated design are wired", () => {
   const index = read("index.html");
-  for (const file of ["scripts/core/state.js", "scripts/features/search-engine.js", "scripts/features/assistant.js", "styles/main.css"]) {
+  for (const file of ["scripts/core/state.js", "scripts/features/search-engine.js", "scripts/features/assistant.js", "styles/main.css", "styles/visual-overrides.css", "styles/animated-polish.css"]) {
     assert.ok(index.includes(file), file);
     assert.ok(exists(file), file);
   }
-  assert.equal(index.includes("visual-overrides.css"), false);
   for (const file of ["docs/ARCHITECTURE.md", "docs/DESIGN-SYSTEM.md", "docs/ROADMAP.md", "tools/validate-data.mjs"]) {
     assert.ok(exists(file), file);
   }

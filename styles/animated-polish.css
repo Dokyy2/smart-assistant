@@ -1,0 +1,179 @@
+/*
+  Animated polish layer
+  Keeps the original lively identity and adds professional card motion.
+*/
+
+.service-btn,
+.smart-tool,
+.gallery-card,
+.audience-stat,
+.assistant-shortcut,
+.vaccine-age-card,
+.emergency-card {
+  will-change: transform;
+}
+
+.service-btn {
+  position: relative;
+  overflow: hidden;
+  animation: serviceCardIn .72s cubic-bezier(.2,.85,.25,1) both;
+  animation-delay: var(--delay, 0ms);
+  transition: transform .32s cubic-bezier(.2,.85,.25,1), box-shadow .32s ease, border-color .32s ease, filter .32s ease;
+}
+
+.service-btn::after,
+.smart-tool::after {
+  content: "";
+  position: absolute;
+  inset: -45% auto -45% -65%;
+  width: 42%;
+  transform: skewX(-18deg) translateX(-180%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+  pointer-events: none;
+}
+
+.service-btn:hover,
+.service-btn:focus-visible {
+  transform: translateY(-8px) scale(1.018);
+  filter: saturate(1.08) brightness(1.03);
+  box-shadow: 0 24px 48px rgba(7, 80, 115, .28), 0 0 0 1px rgba(255,255,255,.18) inset;
+}
+
+.service-btn:hover::after,
+.service-btn:focus-visible::after,
+.smart-tool:hover::after,
+.smart-tool:focus-visible::after {
+  animation: cardShine .82s ease;
+}
+
+.service-btn:active,
+.smart-tool:active,
+.assistant-shortcut:active {
+  transform: translateY(-2px) scale(.985);
+}
+
+.service-icon {
+  transition: transform .35s cubic-bezier(.2,.85,.25,1), filter .35s ease;
+}
+
+.service-btn:hover .service-icon,
+.service-btn:focus-visible .service-icon {
+  transform: translateY(-4px) rotate(-4deg) scale(1.09);
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.18));
+}
+
+.smart-tool {
+  position: relative;
+  overflow: hidden;
+  animation: toolCardIn .68s cubic-bezier(.2,.85,.25,1) both;
+  transition: transform .3s cubic-bezier(.2,.85,.25,1), box-shadow .3s ease, filter .3s ease;
+}
+
+.smart-tools-grid .smart-tool:nth-child(2) { animation-delay: 70ms; }
+.smart-tools-grid .smart-tool:nth-child(3) { animation-delay: 140ms; }
+.smart-tools-grid .smart-tool:nth-child(4) { animation-delay: 210ms; }
+
+.smart-tool:hover,
+.smart-tool:focus-visible {
+  transform: translateY(-6px) scale(1.015);
+  filter: brightness(1.04);
+  box-shadow: 0 20px 40px rgba(7, 80, 115, .24);
+}
+
+.smart-tool > span {
+  transition: transform .32s cubic-bezier(.2,.85,.25,1);
+}
+
+.smart-tool:hover > span,
+.smart-tool:focus-visible > span {
+  transform: translateY(-3px) scale(1.12) rotate(-3deg);
+}
+
+.gallery-card {
+  transition: transform .34s cubic-bezier(.2,.85,.25,1), box-shadow .34s ease, filter .34s ease;
+}
+
+.gallery-card:hover,
+.gallery-card:focus-visible {
+  transform: translateY(-7px) rotate(-.6deg) scale(1.025);
+  filter: saturate(1.08);
+  box-shadow: 0 24px 44px rgba(7, 80, 115, .30);
+}
+
+.audience-stat {
+  animation: statCardIn .7s cubic-bezier(.2,.85,.25,1) both;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.audience-stat:nth-child(2) { animation-delay: 80ms; }
+.audience-stat:nth-child(3) { animation-delay: 160ms; }
+.audience-stat:hover { transform: translateY(-4px); }
+
+.hero-service-spotlight {
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.hero-service-spotlight.is-changing {
+  opacity: .35;
+  transform: translateY(5px) scale(.99);
+}
+
+.assistant-shortcut,
+.vaccine-age-card,
+.emergency-card,
+.office-name-button,
+.area-choice,
+.hospital-detail-button {
+  transition: transform .28s cubic-bezier(.2,.85,.25,1), box-shadow .28s ease, filter .28s ease;
+}
+
+.assistant-shortcut:hover,
+.vaccine-age-card:hover,
+.emergency-card:hover,
+.office-name-button:hover,
+.area-choice:hover,
+.hospital-detail-button:hover {
+  transform: translateY(-5px);
+  filter: brightness(1.035);
+  box-shadow: 0 18px 36px rgba(7, 80, 115, .22);
+}
+
+@keyframes serviceCardIn {
+  from { opacity: 0; transform: translateY(26px) scale(.965); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toolCardIn {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes statCardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardShine {
+  from { transform: skewX(-18deg) translateX(-180%); }
+  to { transform: skewX(-18deg) translateX(520%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-btn,
+  .smart-tool,
+  .audience-stat {
+    animation: none !important;
+  }
+  .service-btn,
+  .smart-tool,
+  .gallery-card,
+  .assistant-shortcut,
+  .vaccine-age-card,
+  .emergency-card {
+    transition: none !important;
+  }
+  .service-btn::after,
+  .smart-tool::after {
+    display: none !important;
+  }
+}
