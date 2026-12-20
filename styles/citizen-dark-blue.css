@@ -1028,3 +1028,191 @@ body::before {
     transform: translate(-50%, -50%) !important;
   }
 }
+
+/* Distinctive rotating spotlight, badges, and guidance notice. */
+.hero-service-spotlight {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 7px;
+  margin-top: 20px !important;
+  padding: 18px 20px 18px 18px !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(103,232,249,.58) !important;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(56,189,248,.34), transparent 42%),
+    linear-gradient(145deg, rgba(10,58,104,.96), rgba(4,26,52,.97) 68%) !important;
+  box-shadow:
+    0 22px 48px rgba(0,0,0,.36),
+    0 0 0 1px rgba(255,255,255,.06) inset,
+    0 0 38px rgba(56,189,248,.22),
+    inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+
+.hero-service-spotlight::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #67e8f9, #2563eb, #2dd4bf);
+  box-shadow: 0 0 22px rgba(56,189,248,.72);
+}
+
+.hero-service-spotlight::after {
+  content: "✦";
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 14px;
+  color: #a5f3fc;
+  font-size: 1rem;
+  text-shadow: 0 0 16px rgba(103,232,249,.9);
+  animation: spotlightSparkle 2.6s ease-in-out infinite;
+}
+
+.hero-service-spotlight > span {
+  grid-column: 1;
+  justify-self: start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border: 1px solid rgba(186,230,253,.55);
+  color: #fff !important;
+  font-size: .78rem !important;
+  font-weight: 950 !important;
+  line-height: 1.35;
+  box-shadow: 0 10px 24px rgba(14,165,233,.34), inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+.hero-service-spotlight > strong {
+  grid-column: 2;
+  min-height: 0 !important;
+  color: #fff !important;
+  font-size: clamp(1.18rem, 4.8vw, 1.42rem) !important;
+  line-height: 1.35 !important;
+  text-shadow: 0 0 24px rgba(56,189,248,.42);
+}
+
+.hero-service-spotlight > small {
+  grid-column: 1 / -1;
+  min-height: 0 !important;
+  max-width: none !important;
+  color: #d7edf9 !important;
+  font-size: .98rem !important;
+  font-weight: 750 !important;
+  line-height: 1.75 !important;
+}
+
+@keyframes spotlightSparkle {
+  0%, 100% { opacity: .45; transform: scale(.88) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.16) rotate(18deg); }
+}
+
+/* Badges must stay compact in the card corner. */
+.service-btn > .badge {
+  position: absolute !important;
+  inset-block-start: 14px !important;
+  inset-inline-end: 14px !important;
+  inset-inline-start: auto !important;
+  z-index: 5 !important;
+  width: auto !important;
+  min-width: 58px;
+  max-width: 96px;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  text-align: center;
+  font-size: .78rem !important;
+  font-weight: 950 !important;
+  line-height: 1.35 !important;
+  transform: translateZ(36px) !important;
+  border: 1px solid rgba(255,255,255,.42);
+}
+
+.service-btn > .badge.soft {
+  background: linear-gradient(135deg, #fde68a, #f59e0b) !important;
+  color: #3a2100 !important;
+  box-shadow: 0 12px 28px rgba(245,158,11,.34), inset 0 1px 0 rgba(255,255,255,.55) !important;
+}
+
+.service-btn.service-emergency > .badge {
+  background: linear-gradient(135deg, #fb7185, #e11d48) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 28px rgba(225,29,72,.42), inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+
+/* Guidance notice: unmistakably a helpful tip. */
+.global-search-guidance {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 0 !important;
+  padding: 15px 17px !important;
+  overflow: hidden;
+  border-radius: 18px !important;
+  border: 1px solid rgba(251,191,36,.52) !important;
+  border-inline-start: 6px solid #f59e0b !important;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(251,191,36,.24), transparent 42%),
+    linear-gradient(145deg, rgba(69,43,8,.72), rgba(7,38,70,.94) 58%) !important;
+  color: #fef3c7 !important;
+  box-shadow: 0 18px 40px rgba(0,0,0,.30), 0 0 30px rgba(245,158,11,.14), inset 0 1px 0 rgba(255,255,255,.10) !important;
+  line-height: 1.75 !important;
+}
+
+.global-search-guidance::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.10) 48%, transparent 64%);
+  transform: translateX(-130%);
+  animation: guidanceShine 5.5s ease-in-out infinite;
+}
+
+.global-search-guidance strong {
+  flex: 0 0 auto;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #3a2100 !important;
+  font-weight: 950;
+  line-height: 1.45;
+  box-shadow: 0 10px 24px rgba(245,158,11,.32), inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.global-search-guidance span {
+  color: #fef9e7 !important;
+  font-weight: 750;
+}
+
+@keyframes guidanceShine {
+  0%, 68% { transform: translateX(-130%); }
+  88%, 100% { transform: translateX(130%); }
+}
+
+@media (max-width: 560px) {
+  .hero-service-spotlight {
+    grid-template-columns: 1fr;
+    padding: 16px 17px !important;
+  }
+  .hero-service-spotlight > span,
+  .hero-service-spotlight > strong,
+  .hero-service-spotlight > small {
+    grid-column: 1;
+  }
+  .global-search-guidance {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-service-spotlight::after,
+  .global-search-guidance::after {
+    animation: none !important;
+  }
+}

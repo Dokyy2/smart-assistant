@@ -1,4 +1,4 @@
-const CACHE_NAME = "health-assistant-20261220-5";
+const CACHE_NAME = "health-assistant-20261220-6";
 
 // Precache only the small app shell. Gallery images, audio, PDFs and the
 // admin pages are cached at runtime after the user actually opens them, so
@@ -7,22 +7,22 @@ const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./styles/main.css?v=20261220-5",
-  "./styles/visual-overrides.css?v=20261220-5",
-  "./styles/animated-polish.css?v=20261220-5",
-  "./styles/citizen-dark-blue.css?v=20261220-5",
-  "./scripts/core/state.js?v=20261220-5",
-  "./scripts/core/analytics.js?v=20261220-5",
-  "./scripts/features/home.js?v=20261220-5",
-  "./scripts/features/directories.js?v=20261220-5",
-  "./scripts/features/tools.js?v=20261220-5",
-  "./scripts/features/vaccines.js?v=20261220-5",
-  "./scripts/features/emergency.js?v=20261220-5",
-  "./scripts/features/image-viewer.js?v=20261220-5",
-  "./scripts/features/search-engine.js?v=20261220-5",
-  "./scripts/features/assistant.js?v=20261220-5",
-  "./scripts/features/card-interactions.js?v=20261220-5",
-  "./scripts/app.js?v=20261220-5",
+  "./styles/main.css?v=20261220-6",
+  "./styles/visual-overrides.css?v=20261220-6",
+  "./styles/animated-polish.css?v=20261220-6",
+  "./styles/citizen-dark-blue.css?v=20261220-6",
+  "./scripts/core/state.js?v=20261220-6",
+  "./scripts/core/analytics.js?v=20261220-6",
+  "./scripts/features/home.js?v=20261220-6",
+  "./scripts/features/directories.js?v=20261220-6",
+  "./scripts/features/tools.js?v=20261220-6",
+  "./scripts/features/vaccines.js?v=20261220-6",
+  "./scripts/features/emergency.js?v=20261220-6",
+  "./scripts/features/image-viewer.js?v=20261220-6",
+  "./scripts/features/search-engine.js?v=20261220-6",
+  "./scripts/features/assistant.js?v=20261220-6",
+  "./scripts/features/card-interactions.js?v=20261220-6",
+  "./scripts/app.js?v=20261220-6",
   "./scripts/ai-api.js?v=20260731-1",
   "./data/ai-config.js?v=20261220-1",
   "./data/analytics-config.js?v=20261218-1",
@@ -68,9 +68,9 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          if (response.ok) {
+          if (response.status === 200 && !event.request.headers.has("range")) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
           }
           return response;
         })
@@ -85,9 +85,9 @@ self.addEventListener("fetch", event => {
     caches.match(event.request).then(cached => {
       if (cached) return cached;
       return fetch(event.request).then(response => {
-        if (response.ok) {
+        if (response.status === 200 && !event.request.headers.has("range")) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
         }
         return response;
       });
