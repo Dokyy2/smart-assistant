@@ -14,10 +14,15 @@ function renderVaccinationGuide() {
 
     return `
         <span class="response-title">💉 جدول تطعيمات الطفل</span>
-        <p class="vaccines-guide-intro">اختار عمر طفلك، وستظهر لك التطعيمات المطلوبة وطريقة إعطاء كل واحد منها بشكل بسيط.</p>
+        <p class="vaccines-guide-intro">اختار عمر طفلك لتعرف التطعيمات المستحقة في هذا العمر، وكل تطعيم يحمي من إيه، وطريقة إعطائه.</p>
+        <div class="vaccines-office-note" role="note">
+            <strong>⏰ مواعيد كل مكتب مختلفة</strong>
+            <span>${vaccinationScheduleMeta.officeTimingNote}</span>
+        </div>
         <div class="vaccines-timeline" aria-hidden="true"><span></span></div>
         <div class="vaccines-age-grid">${cards}</div>
-        <p class="vaccines-guide-note">اضغط على الكارت ثم افتح اسم التطعيم الذي تريد معرفة تفاصيله.</p>
+        <p class="vaccines-guide-note">اضغط على الكارت ثم افتح اسم التطعيم الذي تريد معرفة تفاصيله. ${vaccinationScheduleMeta.vitaminANote}</p>
+        <p class="vaccines-source-note">المصدر الموثق: <a href="${vaccinationScheduleMeta.sourceUrl}" target="_blank" rel="noopener noreferrer">${vaccinationScheduleMeta.sourceName}</a> — آخر مراجعة ${vaccinationScheduleMeta.reviewedAt}. المعلومات للمعرفة والإرشاد، وكارت الطفل وتعليمات مكتب الصحة هما المرجع عند التنفيذ.</p>
     `;
 }
 
