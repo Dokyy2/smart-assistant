@@ -938,3 +938,93 @@ body::before {
     border-radius: 20px !important;
   }
 }
+
+/* Centering hotfix: keep the citizen exactly in the orbit center. */
+.app,
+.main {
+  background: transparent !important;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 5;
+}
+
+.hero-service-spotlight {
+  overflow: hidden;
+}
+
+.hero-service-spotlight strong,
+.hero-service-spotlight small {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.citizen-orbit {
+  position: relative !important;
+  overflow: visible;
+}
+
+.citizen-orbit .citizen-core {
+  position: absolute !important;
+  inset: auto !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  translate: none !important;
+  transform: translate(-50%, -50%) !important;
+  animation: citizenCenterFloat 4.8s ease-in-out infinite !important;
+}
+
+.citizen-orbit .citizen-orbit-glow {
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+@keyframes citizenCenterFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0) !important; }
+  50% { transform: translate(-50%, -50%) translateY(-6px) !important; }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    gap: 18px !important;
+  }
+  .hero-actions {
+    position: relative;
+    z-index: 6;
+    margin-bottom: 4px;
+  }
+  .citizen-orbit {
+    width: min(360px, 100%) !important;
+    height: 360px !important;
+    min-height: 360px !important;
+    margin: 6px auto 2px !important;
+  }
+  .citizen-orbit .citizen-core {
+    width: 132px !important;
+    height: 132px !important;
+  }
+  .citizen-orbit .hero-orbit-node {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  .citizen-orbit .hero-orbit-node-one { left: 50% !important; top: 8% !important; }
+  .citizen-orbit .hero-orbit-node-two { left: 80% !important; top: 20% !important; }
+  .citizen-orbit .hero-orbit-node-three { left: 92% !important; top: 50% !important; }
+  .citizen-orbit .hero-orbit-node-four { left: 80% !important; top: 80% !important; }
+  .citizen-orbit .hero-orbit-node-five { left: 50% !important; top: 92% !important; }
+  .citizen-orbit .hero-orbit-node-six { left: 20% !important; top: 80% !important; }
+  .citizen-orbit .hero-orbit-node-seven { left: 8% !important; top: 50% !important; }
+  .citizen-orbit .hero-orbit-node-eight { left: 20% !important; top: 20% !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .citizen-orbit .citizen-core {
+    animation: none !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}
