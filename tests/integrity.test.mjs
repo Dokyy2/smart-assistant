@@ -44,7 +44,7 @@ test("trust and speed regressions stay fixed", () => {
 
 test("organized modules and original animated design are wired", () => {
   const index = read("index.html");
-  for (const file of ["scripts/core/state.js", "scripts/features/search-engine.js", "scripts/features/assistant.js", "styles/main.css", "styles/visual-overrides.css", "styles/animated-polish.css"]) {
+  for (const file of ["scripts/core/state.js", "scripts/features/search-engine.js", "scripts/features/assistant.js", "styles/main.css", "styles/visual-overrides.css", "styles/animated-polish.css", "styles/citizen-dark-blue.css", "scripts/features/card-interactions.js"]) {
     assert.ok(index.includes(file), file);
     assert.ok(exists(file), file);
   }

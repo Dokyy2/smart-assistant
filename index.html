@@ -19,14 +19,15 @@
     <meta name="twitter:description" content="من حقك تعرف ومن واجبنا نساعدك.">
     <meta name="twitter:image" content="assets/images/assistant-logo.png">
     <meta name="twitter:image:alt" content="شعار المساعد الذكي">
-    <meta name="theme-color" content="#071522">
+    <meta name="theme-color" content="#04101f">
     <title>المساعد الذكي - مكاتب الصحة</title>
     <link rel="icon" type="image/png" href="assets/images/assistant-logo.png">
     <link rel="apple-touch-icon" href="assets/images/assistant-logo.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles/main.css?v=20261220-3">
-    <link rel="stylesheet" href="styles/visual-overrides.css?v=20261220-3">
-    <link rel="stylesheet" href="styles/animated-polish.css?v=20261220-3">
+    <link rel="stylesheet" href="styles/main.css?v=20261220-4">
+    <link rel="stylesheet" href="styles/visual-overrides.css?v=20261220-4">
+    <link rel="stylesheet" href="styles/animated-polish.css?v=20261220-4">
+    <link rel="stylesheet" href="styles/citizen-dark-blue.css?v=20261220-4">
 </head>
 <body>
     <div id="splash" class="splash" aria-label="شاشة بداية المساعد">
@@ -63,8 +64,8 @@
             <section class="hero" aria-label="رسالة ترحيب">
                 <div class="hero-copy">
                     <p class="hello">أهلاً بيك <span aria-hidden="true">✦</span></p>
-                    <h2>خدماتك الصحية أقرب وأسهل</h2>
-                    <p>قولنا محتاج إيه، أو اختار الخدمة المناسبة ليك. هنمشي معاك خطوة بخطوة.</p>
+                    <h2>كل خدماتك الصحية حواليك</h2>
+                    <p>أنت في القلب، والخدمات حواليك: مواليد وتطعيمات وتأمين ومكاتب ومستشفيات. اختار خدمتك وهنمشي معاك خطوة بخطوة.</p>
                     <div class="hero-copy-divider" aria-hidden="true"><span></span></div>
                     <div class="hero-service-spotlight" aria-live="polite"><span>خدماتنا</span><strong id="heroServiceText">تسجيل المواليد</strong><small id="heroServiceDescription">جهّز إخطار المولود وبطاقتي الوالدين وقسيمة الزواج وصور المستندات.</small></div>
                     <div class="hero-actions">
@@ -72,14 +73,24 @@
                         <a class="hero-secondary-action" href="#menuPanel">تصفح الخدمات <span aria-hidden="true">↓</span></a>
                     </div>
                 </div>
-                <div class="hero-orbit" aria-hidden="true">
-                    <span class="hero-orbit-ring hero-orbit-ring-one"></span>
-                    <span class="hero-orbit-ring hero-orbit-ring-two"></span>
-                    <span class="hero-orbit-core"><img src="assets/images/assistant-logo.svg" alt=""></span>
-                    <span class="hero-orbit-node hero-orbit-node-one">👶</span>
-                    <span class="hero-orbit-node hero-orbit-node-two">💉</span>
-                    <span class="hero-orbit-node hero-orbit-node-three">🏥</span>
-                    <span class="hero-orbit-node hero-orbit-node-four">📍</span>
+                <div class="hero-orbit citizen-orbit" aria-label="الخدمات الصحية حول المواطن">
+                    <span class="hero-orbit-ring hero-orbit-ring-one" aria-hidden="true"></span>
+                    <span class="hero-orbit-ring hero-orbit-ring-two" aria-hidden="true"></span>
+                    <span class="citizen-orbit-glow" aria-hidden="true"></span>
+                    <span class="hero-orbit-core citizen-core">
+                        <img src="assets/images/assistant-logo.svg" alt="">
+                        <span class="citizen-core-person" aria-hidden="true">👤</span>
+                        <strong>المواطن</strong>
+                        <small>في قلب الخدمة</small>
+                    </span>
+                    <span class="hero-orbit-node hero-orbit-node-one"><b aria-hidden="true">👶</b><small>مواليد</small></span>
+                    <span class="hero-orbit-node hero-orbit-node-two"><b aria-hidden="true">💉</b><small>تطعيمات</small></span>
+                    <span class="hero-orbit-node hero-orbit-node-three"><b aria-hidden="true">🏥</b><small>مستشفيات</small></span>
+                    <span class="hero-orbit-node hero-orbit-node-four"><b aria-hidden="true">📍</b><small>مكاتب</small></span>
+                    <span class="hero-orbit-node hero-orbit-node-five"><b aria-hidden="true">🕊️</b><small>وفيات</small></span>
+                    <span class="hero-orbit-node hero-orbit-node-six"><b aria-hidden="true">👨‍👩‍👧</b><small>الأسرة</small></span>
+                    <span class="hero-orbit-node hero-orbit-node-seven"><b aria-hidden="true">🪪</b><small>تأمين</small></span>
+                    <span class="hero-orbit-node hero-orbit-node-eight"><b aria-hidden="true">🚨</b><small>طوارئ</small></span>
                 </div>
             </section>
 
@@ -325,17 +336,18 @@
     <script src="data/ai-config.js?v=20261220-1"></script>
     <script src="data/analytics-config.js?v=20261218-1"></script>
     <script src="scripts/ai-api.js?v=20260731-1"></script>
-    <script src="scripts/core/state.js?v=20261220-3"></script>
-    <script src="scripts/core/analytics.js?v=20261220-3"></script>
-    <script src="scripts/features/home.js?v=20261220-3"></script>
-    <script src="scripts/features/directories.js?v=20261220-3"></script>
-    <script src="scripts/features/tools.js?v=20261220-3"></script>
-    <script src="scripts/features/vaccines.js?v=20261220-3"></script>
-    <script src="scripts/features/emergency.js?v=20261220-3"></script>
-    <script src="scripts/features/image-viewer.js?v=20261220-3"></script>
-    <script src="scripts/features/search-engine.js?v=20261220-3"></script>
-    <script src="scripts/features/assistant.js?v=20261220-3"></script>
-    <script src="scripts/app.js?v=20261220-3"></script>
+    <script src="scripts/core/state.js?v=20261220-4"></script>
+    <script src="scripts/core/analytics.js?v=20261220-4"></script>
+    <script src="scripts/features/home.js?v=20261220-4"></script>
+    <script src="scripts/features/directories.js?v=20261220-4"></script>
+    <script src="scripts/features/tools.js?v=20261220-4"></script>
+    <script src="scripts/features/vaccines.js?v=20261220-4"></script>
+    <script src="scripts/features/emergency.js?v=20261220-4"></script>
+    <script src="scripts/features/image-viewer.js?v=20261220-4"></script>
+    <script src="scripts/features/search-engine.js?v=20261220-4"></script>
+    <script src="scripts/features/assistant.js?v=20261220-4"></script>
+    <script src="scripts/features/card-interactions.js?v=20261220-4"></script>
+    <script src="scripts/app.js?v=20261220-4"></script>
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ea56f62aae7f4700bb12c3aa8dab5efd"}'></script>
 </body>
 </html>
